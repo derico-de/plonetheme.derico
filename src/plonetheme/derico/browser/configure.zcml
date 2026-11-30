@@ -40,6 +40,18 @@
       layer="plonetheme.derico.interfaces.IPlonethemeDericoLayer"
       />
 
+  <!-- Folder contents through pat-filemanager instead of pat-structure.
+       Same name, context and permission as plone.app.content's view; the
+       theme layer makes this registration the more specific one. -->
+  <browser:page
+      name="folder_contents"
+      for="Products.CMFCore.interfaces.IFolderish"
+      class=".folder_contents.FileManagerFolderContentsView"
+      template="templates/folder_contents.pt"
+      permission="cmf.ListFolderContents"
+      layer="plonetheme.derico.interfaces.IPlonethemeDericoLayer"
+      />
+
   <!-- derico is light-only; Clara would follow a dark OS otherwise. -->
   <adapter
       name="plonetheme.derico.colormode"
