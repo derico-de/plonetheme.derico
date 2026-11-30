@@ -52,6 +52,7 @@ class PlonethemeDericoLayer(PloneSandboxLayer):
         self.loadZCML(package=derico.blicca.promoblock)
         self.loadZCML(package=collective.blicca.referencelist)
         self.loadZCML(package=plonetheme.derico)
+        self.loadZCML(name="overrides.zcml", package=plonetheme.derico)
 
     def setUpPloneSite(self, portal):
         """Set up Plone site."""

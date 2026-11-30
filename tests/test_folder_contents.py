@@ -1,7 +1,8 @@
 """@@folder_contents mounts pat-filemanager instead of pat-structure.
 
-The override is registered on the theme's browser layer, so a site without
-derico keeps plone.app.content's pat-structure listing.
+overrides.zcml replaces plone.app.content's view on every site of the
+instance, also one without derico installed. On derico's layer the view is
+registered again, to win over plone.pageletlayout's pat-structure pagelet.
 """
 
 import json
@@ -14,8 +15,8 @@ from plone.app.testing import setRoles
 from plone.app.testing import TEST_USER_ID
 from plone.app.testing import TEST_USER_NAME
 from zope.component import getMultiAdapter
-from zope.interface import alsoProvides
-from zope.interface import noLongerProvides
+from zope.interface import directlyProvides
+from zope.publisher.interfaces.browser import IDefaultBrowserLayer
 
 from plonetheme.derico.interfaces import IPlonethemeDericoLayer
 
@@ -35,8 +36,7 @@ class TestFolderContents:
         view = getMultiAdapter((self.folder, self.request), name="folder_contents")
         return BeautifulSoup(view(), "html.parser")
 
-    def test_derico_layer_mounts_filemanager(self):
-        alsoProvides(self.request, IPlonethemeDericoLayer)
+    def test_mounts_filemanager_with_folder_and_portal(self):
         soup = self.render()
         assert soup.select_one(".pat-structure") is None
         options = json.loads(soup.select_one(".pat-filemanager")["data-pat-filemanager"])
@@ -47,13 +47,18 @@ class TestFolderContents:
         api.portal.set_registry_record(
             "plone.types_use_view_action_in_listings", ["Image", "File", "Video"]
         )
-        alsoProvides(self.request, IPlonethemeDericoLayer)
         options = json.loads(self.render().select_one(".pat-filemanager")["data-pat-filemanager"])
         assert options["viewActionTypes"] == ["Image", "File", "Video"]
 
-    def test_without_derico_layer_keeps_structure(self):
-        # The installed profile marks the test request with the layer.
-        noLongerProvides(self.request, IPlonethemeDericoLayer)
+    def test_derico_layer_wins_over_the_pagelet(self):
+        assert IPlonethemeDericoLayer.providedBy(self.request)
         soup = self.render()
-        assert soup.select_one(".pat-filemanager") is None
-        assert soup.select_one(".pat-structure") is not None
+        assert soup.select_one(".pat-structure") is None
+        assert soup.select_one(".pat-filemanager") is not None
+
+    def test_site_without_addon_layers_mounts_filemanager(self):
+        # A stock site: the request carries no add-on browser layer.
+        directlyProvides(self.request, IDefaultBrowserLayer)
+        soup = self.render()
+        assert soup.select_one(".pat-structure") is None
+        assert soup.select_one(".pat-filemanager") is not None
