@@ -41,8 +41,10 @@
       />
 
   <!-- Folder contents through pat-filemanager instead of pat-structure.
-       Same name, context and permission as plone.app.content's view; the
-       theme layer makes this registration the more specific one. -->
+       Same name, context and permission as plone.app.content's view. On
+       the theme layer, because plone.pageletlayout shadows the stock view
+       with a pat-structure pagelet on its layer, which derico's extends.
+       Sites without that layer get the override in ../overrides.zcml. -->
   <browser:page
       name="folder_contents"
       for="Products.CMFCore.interfaces.IFolderish"
