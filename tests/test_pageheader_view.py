@@ -18,8 +18,8 @@ from plone.app.testing import login
 from plone.app.testing import setRoles
 from plone.app.testing import TEST_USER_ID
 from plone.app.testing import TEST_USER_NAME
-from plone.blicca.auroraeditor import SOMERSAULT_BLOCK_ID
-from plone.blicca.auroraeditor import SOMERSAULT_BLOCK_TYPE
+from plone.blicca.auroraeditor import MAIN_REGION
+from plone.blicca.auroraeditor import PLATE_TYPE
 from plone.blicca.auroraeditor.interfaces import IPloneBliccaAuroraeditorLayer
 from plone.restapi.behaviors import IBlocks
 from zope.component import getMultiAdapter
@@ -69,15 +69,15 @@ class PageHeaderTestCase:
         """The whole published page, through Blicca's dispatcher; ``before``
         are tree nodes standing above the header."""
         self.doc.blocks = {
-            SOMERSAULT_BLOCK_ID: {
-                "@type": SOMERSAULT_BLOCK_TYPE,
+            MAIN_REGION: {
+                "@type": PLATE_TYPE,
                 "value": [
                     *before,
                     dict(node, type="ploneBlock", children=[{"text": ""}]),
                 ],
             }
         }
-        self.doc.blocks_layout = {"items": [SOMERSAULT_BLOCK_ID]}
+        self.doc.blocks_layout = {"items": [MAIN_REGION]}
         view = getMultiAdapter((self.doc, self.request), name="aurora-blocks-view")
         return BeautifulSoup(view.render(), "html.parser")
 

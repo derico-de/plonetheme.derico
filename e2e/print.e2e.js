@@ -29,7 +29,8 @@ const { chromium } = require('playwright-core');
 
 const {
   PAGE_TYPE,
-  SOMERSAULT_BLOCK_ID,
+  MAIN_REGION,
+  PLATE_TYPE,
   Site,
   buildFixture,
   removeFixture,
@@ -72,9 +73,8 @@ async function buildPrintPage(base, fixture) {
     id: PRINT_PAGE_ID,
     title: 'Print sheet',
     blocks: {
-      /* the somersault block's @type is the same string as its id */
-      [SOMERSAULT_BLOCK_ID]: {
-        '@type': SOMERSAULT_BLOCK_ID,
+      [MAIN_REGION]: {
+        '@type': PLATE_TYPE,
         value: [
           {
             type: 'p',
@@ -90,7 +90,7 @@ async function buildPrintPage(base, fixture) {
         ],
       },
     },
-    blocks_layout: { items: [SOMERSAULT_BLOCK_ID] },
+    blocks_layout: { items: [MAIN_REGION] },
   });
   await site.publish(path);
   return path;

@@ -25,7 +25,8 @@ const { chromium } = require('playwright-core');
 const {
   PAGE_TYPE,
   PASSWORD,
-  SOMERSAULT_BLOCK_ID,
+  MAIN_REGION,
+  PLATE_TYPE,
   Site,
   USER,
   buildFixture,
@@ -68,8 +69,8 @@ async function buildCopperPage(base, fixture) {
     id: COPPER_PAGE_ID,
     title: 'Copper background',
     blocks: {
-      [SOMERSAULT_BLOCK_ID]: {
-        '@type': SOMERSAULT_BLOCK_ID,
+      [MAIN_REGION]: {
+        '@type': PLATE_TYPE,
         value: [
           onCopper({ type: 'h2', children: [{ text: 'A heading' }] }),
           onCopper({
@@ -121,7 +122,7 @@ async function buildCopperPage(base, fixture) {
         ],
       },
     },
-    blocks_layout: { items: [SOMERSAULT_BLOCK_ID] },
+    blocks_layout: { items: [MAIN_REGION] },
   });
   await site.publish(path);
   return path;

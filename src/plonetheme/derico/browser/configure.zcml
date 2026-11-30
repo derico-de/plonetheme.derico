@@ -5,7 +5,7 @@
 
   <!-- The Derico Hero's public renderer (contract §5.1).
 
-       `for="*"` because the block is a node in the somersault tree of
+       `for="*"` because the block is a node in the Plate tree of
        whatever content type carries it, not a view of a type of its own;
        `zope2.View` because rendering a published page is reading it. The
        INSERT gate is a different question and lives on the record

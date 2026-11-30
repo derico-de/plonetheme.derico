@@ -2,6 +2,8 @@
 
 ## 1.0.0a1 (unreleased)
 
+- The e2e fixtures store the page body in the `main` region with
+  `"@type": "plate"`, as the editor now does.
 - Folder contents (`@@folder_contents`) use mockup's `pat-filemanager` instead of `pat-structure`, on every site of the instance: `overrides.zcml` replaces plone.app.content's view, and derico's layer wins over plone.pageletlayout's pagelet. The pattern needs a `bundle-plone` built from mockup 5.7 or newer.
 - Update the rhythm contract tests for Blicca's separating-gap and flow
   tokens and its add-on frame fallback; allow additional scoped frame rules.

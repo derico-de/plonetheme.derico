@@ -77,8 +77,8 @@ const COPY = {
  * plus `overflow-wrap: break-word` or nothing. */
 const LONG_HEADLINE = 'Geschäftsanwendungsentwicklung für Bestandskunden';
 
-const SOMERSAULT_BLOCK_ID = '__somersault__';
-const SOMERSAULT_BLOCK_TYPE = '__somersault__';
+const MAIN_REGION = 'main';
+const PLATE_TYPE = 'plate';
 
 class Site {
   constructor(base) {
@@ -157,12 +157,12 @@ function heroNode(urls, overrides = {}) {
   };
 }
 
-function somersault(nodes) {
+function pageBody(nodes) {
   return {
     blocks: {
-      [SOMERSAULT_BLOCK_ID]: { '@type': SOMERSAULT_BLOCK_TYPE, value: nodes },
+      [MAIN_REGION]: { '@type': PLATE_TYPE, value: nodes },
     },
-    blocks_layout: { items: [SOMERSAULT_BLOCK_ID] },
+    blocks_layout: { items: [MAIN_REGION] },
   };
 }
 
@@ -247,13 +247,13 @@ async function buildFixture(base) {
     '@type': PAGE_TYPE,
     id: HERO_PAGE_ID,
     title: 'Derico Hero',
-    ...somersault([heroNode(urls)]),
+    ...pageBody([heroNode(urls)]),
   });
   await site.json('POST', `/${FOLDER_ID}`, {
     '@type': PAGE_TYPE,
     id: LONG_PAGE_ID,
     title: 'Derico Hero, long headline',
-    ...somersault([heroNode(urls, { headline: LONG_HEADLINE })]),
+    ...pageBody([heroNode(urls, { headline: LONG_HEADLINE })]),
   });
   /* No hero: the page an ordinary editor and the insert-gate tests start
    * from, and the one the editor half authors into. */
@@ -289,7 +289,7 @@ async function buildFixture(base) {
 async function heroNodeOf(base, pagePath) {
   const site = new Site(base);
   const data = await site.json('GET', pagePath);
-  const block = (data.blocks || {})[SOMERSAULT_BLOCK_ID] || {};
+  const block = (data.blocks || {})[MAIN_REGION] || {};
   return (block.value || []).find((node) => node['@type'] === 'derico-hero');
 }
 
@@ -302,7 +302,8 @@ module.exports = {
   LONG_HEADLINE,
   PAGE_TYPE,
   PASSWORD,
-  SOMERSAULT_BLOCK_ID,
+  MAIN_REGION,
+  PLATE_TYPE,
   Site,
   USER,
   buildFixture,

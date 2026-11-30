@@ -3096,7 +3096,7 @@ wheels = [
 
 [[package]]
 name = "plone-restapi"
-version = "10.0.2"
+version = "10.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "packaging" },
@@ -3111,9 +3111,9 @@ dependencies = [
     { name = "pytz" },
     { name = "zope" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/04/34/ad6cfb477a839cc3deff1ac2904629dee90e66958ca49a112c4bb92c759b/plone_restapi-10.0.2.tar.gz", hash = "sha256:d50073c4caf8dbcc4f55475f9f67c9f367242af0d883c65822d6337109d18bc6", size = 2996256, upload-time = "2026-06-26T08:36:54.335Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/07/5b/0f6ce49b625fca0d7b94f4fbf4b2e9ab247db6338180f64b7997daf441d7/plone_restapi-10.3.0.tar.gz", hash = "sha256:1242bd1420edfef6d7503ecba4e54cc12640a8609c64a679856f5235c427929c", size = 3021880, upload-time = "2026-11-16T21:47:01.41Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/4d/de/2da2f26fb49125f86a940b85d7dc67f5e8d83bfd970c15602357360041b5/plone_restapi-10.0.2-py3-none-any.whl", hash = "sha256:01a4ab07664a3442469012c769c5e4b99715ed8872a5ace96c85ed446e78421a", size = 3110873, upload-time = "2026-06-26T08:36:52.437Z" },
+    { url = "https://files.pythonhosted.org/packages/60/42/03b3877df1e19e2bea49b79c2ea9f0e107cb8fd20f01a3bb3e48751ae303/plone_restapi-10.3.0-py3-none-any.whl", hash = "sha256:bc66811fab237bc38b10cce8e84079ae4c4d7e0ce5d54e3526d95d9263a22dd3", size = 3129162, upload-time = "2026-11-16T21:46:59.33Z" },
 ]
 
 [[package]]
