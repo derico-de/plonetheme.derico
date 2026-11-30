@@ -38,7 +38,7 @@ dependencies = [
     # of a `block_api` counter (ADR 0024) — an older editor would read the
     # missing declaration as incompatible. a6 is where the block_backgrounds
     # record arrived, which registry.xml sets.
-    "plone.blicca.auroraeditor>=1.0.0a6",
+    "plone.blicca.auroraeditor>=2.0.0a1",
     # The generic fragment block. derico is a fragment PROVIDER (fragments.py
     # registers `snippets/` as a named IFragmentsProvider utility), so this is
     # an import in configure.zcml, not an optional integration: the ZCML fails
