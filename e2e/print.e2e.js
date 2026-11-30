@@ -90,7 +90,7 @@ async function buildPrintPage(base, fixture) {
         ],
       },
     },
-    blocks_layout: { items: [MAIN_REGION] },
+    blocks_layout: { items: [] },
   });
   await site.publish(path);
   return path;

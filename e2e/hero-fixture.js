@@ -162,7 +162,7 @@ function pageBody(nodes) {
     blocks: {
       [MAIN_REGION]: { '@type': PLATE_TYPE, value: nodes },
     },
-    blocks_layout: { items: [MAIN_REGION] },
+    blocks_layout: { items: [] },
   };
 }
 

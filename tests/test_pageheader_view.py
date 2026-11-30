@@ -77,7 +77,7 @@ class PageHeaderTestCase:
                 ],
             }
         }
-        self.doc.blocks_layout = {"items": [MAIN_REGION]}
+        self.doc.blocks_layout = {"items": []}
         view = getMultiAdapter((self.doc, self.request), name="aurora-blocks-view")
         return BeautifulSoup(view.render(), "html.parser")
 

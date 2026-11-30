@@ -115,7 +115,7 @@ class TestFragmentBlockRendering:
     def _render(self, value):
         alsoProvides(self.page, IBlocks)
         self.page.blocks = {MAIN_REGION: {"@type": PLATE_TYPE, "value": value}}
-        self.page.blocks_layout = {"items": [MAIN_REGION]}
+        self.page.blocks_layout = {"items": []}
         view = getMultiAdapter((self.page, self.request), name="aurora-blocks-view")
         return view.render()
 

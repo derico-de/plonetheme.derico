@@ -111,7 +111,7 @@ class HeroTestCase:
                 "value": [dict(node, type="ploneBlock", children=[{"text": ""}])],
             }
         }
-        self.doc.blocks_layout = {"items": [MAIN_REGION]}
+        self.doc.blocks_layout = {"items": []}
         view = getMultiAdapter((self.doc, self.request), name="aurora-blocks-view")
         return view.render()
 
