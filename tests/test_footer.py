@@ -26,8 +26,8 @@ ROOT = ".element-footerblocks"
 #: AA).
 FLAT_TEXT = (
     ".element-footerblocks :is(.block-p, .block-ul)"
-    ':not([class*="has--backgroundColor--"])'
-    ':not([class*="has--backgroundColor--"] *)'
+    ":not([data-style-background-color])"
+    ":not([data-style-background-color] *)"
 )
 
 

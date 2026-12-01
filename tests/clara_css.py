@@ -194,7 +194,10 @@ def resolve(name, props, seen=None):
     if resolved is not None:
         return resolved
     fallback = match.group(2)
-    return fallback.strip() if fallback else None
+    if not fallback:
+        return None
+    # The fallback may be a var() itself: `var(--hook, var(--token))`.
+    return resolve("--fallback", {**props, "--fallback": fallback.strip()}, seen)
 
 
 # --------------------------------------------------------------------------

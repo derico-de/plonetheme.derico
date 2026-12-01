@@ -9,11 +9,12 @@ name Blicca never publishes silently paints nothing at all. These tests are
 where it fails instead.
 
 Blicca's half is read from the package rather than restated:
-`blocks_view.css` is the sheet that styles the built-in slots on both surfaces,
-so a renamed or added slot shows up here as a failure rather than as a picker
+the `backgroundColor` definitions in its registry.xml carry the built-in slots
+on both surfaces, so a renamed or added slot shows up here as a failure rather than as a picker
 entry that does not paint.
 """
 
+import json
 import re
 from pathlib import Path
 
@@ -50,12 +51,26 @@ def _effective():
     return props
 
 
+def _background_entry(registry_xml):
+    """The JSON list inside a registry.xml's `backgroundColor` element."""
+    entry = re.search(r'<element key="backgroundColor"[^>]*>(.*?)</element>', registry_xml, re.S)
+    return json.loads(entry.group(1))
+
+
+def _blicca_definitions():
+    """Blicca's shipped `backgroundColor` definitions, from its profile's registry.xml."""
+    registry = Path(blicca.__file__).parent / "profiles/default/registry.xml"
+    entry = re.search(
+        r'<element key="backgroundColor"[^>]*>(.*?)</element>', registry.read_text(), re.S
+    )
+    return json.loads(entry.group(1))
+
+
 def _blicca_hooks():
-    """Every `--aurora-block-*` name Blicca's palette reads and leaves to a theme."""
-    sheet = Path(blicca.__file__).parent / "browser/rendering/static/blocks_view.css"
-    rules = "".join(re.findall(r"\.has--backgroundColor--[\w-]+\s*\{[^}]*\}", sheet.read_text()))
-    named = set(re.findall(r"--aurora-block-[\w-]+", rules))
-    return named - set(re.findall(r"(--aurora-block-[\w-]+)\s*:", rules))
+    """Every `--aurora-block-*` name Blicca's definitions read and leave to a theme."""
+    styles = [definition.get("style", {}) for definition in _blicca_definitions()]
+    named = set(re.findall(r"var\(\s*(--aurora-block-[\w-]+)", json.dumps(styles)))
+    return named - {key for style in styles for key in style}
 
 
 # --------------------------------------------------------------------------
@@ -81,7 +96,7 @@ def test_the_theme_invents_no_hook_blicca_does_not_read():
     unknown = sorted(declared - _blicca_hooks())
     assert not unknown, (
         f"derico.css declares {unknown}, which Blicca's palette never reads — "
-        "a fourth slot has to be registered in Blicca's block_backgrounds first"
+        "a fourth slot has to be defined in Blicca's block_style_fields first"
     )
 
 
@@ -191,10 +206,11 @@ def test_the_committed_band_is_not_offered_as_a_slot():
 
 
 # --------------------------------------------------------------------------
-# Copper: registered by the theme, styled by the theme
+# Copper: defined in the registry by the theme, styled by the theme
 # --------------------------------------------------------------------------
 
-COPPER = ".has--backgroundColor--copper"
+COPPER = '[data-style-background-color="copper"]'
+REGISTRY_XML = css_tools.STATIC.parent / "profiles/default/registry.xml"
 BACKGROUNDS_CSS = (css_tools.STATIC / "backgrounds.css").read_text()
 
 #: (foreground, background, minimum) on the copper band. Blicca's light insets go
@@ -216,18 +232,48 @@ COPPER_PAIRS = [
 ]
 
 
+def _definitions():
+    """The theme's `backgroundColor` entry, as the profile registers it."""
+    entry = re.search(
+        r'<element key="backgroundColor"[^>]*>(.*?)</element>', REGISTRY_XML.read_text(), re.S
+    )
+    return json.loads(entry.group(1))
+
+
 def _copper():
-    return css_tools.declarations(BACKGROUNDS_CSS, [COPPER])
+    """Copper's custom properties: the `style` of its definition, set inline on the block."""
+    (copper,) = [d for d in _definitions() if d["name"] == "copper"]
+    return copper["style"]
+
+
+def test_copper_is_the_second_background_after_grey():
+    assert [d["name"] for d in _definitions()] == ["grey", "copper", "accent", "dark"]
+
+
+def test_the_definition_keeps_blicca_slots_as_blicca_ships_them():
+    """The entry replaces Blicca's list, so grey, accent and dark must match its own."""
+    ours = {d["name"]: d for d in _definitions()}
+    for theirs in _blicca_definitions():
+        assert ours[theirs["name"]] == theirs
+
+
+def test_every_copper_style_key_is_a_custom_property():
+    assert all(key.startswith("--") for key in _copper())
+
+
+def test_the_sheet_leaves_copper_tokens_to_the_definition():
+    """Declared in both places, the sheet would shadow the definition's inline style."""
+    assert css_tools.declarations(BACKGROUNDS_CSS, [COPPER]) == {}
 
 
 def test_copper_paints_the_brand_copper():
     declared = _copper()
-    assert declared["--block-background"] == "var(--derico-copper)"
-    assert declared["--block-foreground"] == "var(--derico-on-copper)"
+    assert declared["--block-background"].endswith(", var(--derico-copper))")
+    assert declared["--block-foreground"].endswith(", var(--derico-on-copper))")
 
 
 def test_copper_cta_inverts_the_band():
-    button = ".block.has--backgroundColor--copper .promo .promo-cta-button"
+    button = '.block[data-style-background-color="copper"] .promo .promo-cta-button'
     assert css_tools.values_for(BACKGROUNDS_CSS, button, "color") == ["var(--derico-copper-text)"]
     assert css_tools.values_for(BACKGROUNDS_CSS, button, "background") == [
         "var(--block-foreground)"

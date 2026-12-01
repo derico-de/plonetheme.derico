@@ -35,23 +35,25 @@
     --aurora-block-fg-dark: var(--derico-ink);
   }
 
-  /* The same for copper; its text tokens all follow --block-foreground. */
-  .aurora-blocks-view .has--backgroundColor--copper {
-    --copper-inset: var(--derico-ground);
-    --copper-rule: var(--derico-ink);
-    --block-background: var(--derico-ground);
-    --block-foreground: var(--derico-ink);
+  /* The same for copper, through the hooks its definition reads; the
+     definition sets its properties inline, which a rule here cannot outrank.
+     Its text tokens all follow --block-foreground. */
+  .aurora-blocks-view {
+    --derico-copper-band-inset: var(--derico-ground);
+    --derico-copper-band-rule: var(--derico-ink);
+    --derico-copper-band-ground: var(--derico-ground);
+    --derico-copper-band-ink: var(--derico-ink);
   }
 
   /* Close up section frames. Declared twice to match both places Blicca's
      tokens are set (`:root` and the banded wrapper). */
   .aurora-blocks-view,
-  .aurora-blocks-view .block[class*="has--backgroundColor--"] {
+  .aurora-blocks-view .block[data-style-background-color] {
     --aurora-space-block: var(--plone-space-m);
     --aurora-space-bleed: var(--plone-space-m);
   }
 
-  .aurora-blocks-view .block[class*="has--backgroundColor--"] {
+  .aurora-blocks-view .block[data-style-background-color] {
     --aurora-space-continued: var(--plone-space-m);
     --aurora-space-passage: var(--plone-space-m);
   }

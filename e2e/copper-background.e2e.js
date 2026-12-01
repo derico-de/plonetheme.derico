@@ -15,7 +15,7 @@
  * - the sidebar's Background select offers Copper second, after Grey.
  *
  * Prerequisites and environment: as hero-view.e2e.js (a running Plone with
- * plonetheme.derico at profile version 1026+, plone.restapi and
+ * plonetheme.derico at profile version 1027+, plone.restapi and
  * derico.blicca.promoblock), and the mockup editor bundle for the canvas.
  *
  * Run: node copper-background.e2e.js
@@ -41,8 +41,10 @@ const BASE = (
 const EXECUTABLE = process.env.DERICO_E2E_CHROMIUM || process.env.AURORA_E2E_CHROMIUM;
 
 const COPPER_PAGE_ID = 'copper-page';
-const BAND = '.block.has--backgroundColor--copper';
-const OFFERED = 'none=None,grey=Grey,copper=Copper,accent=Accent,dark=Dark';
+const BAND = '.block[data-style-background-color="copper"]';
+// The select also offers an empty and a "no value" entry, whose labels follow
+// the UI language; only the definitions' own entries are compared.
+const OFFERED = 'grey=Grey,copper=Copper,accent=Accent,dark=Dark';
 
 const failures = [];
 function check(condition, message) {
@@ -333,8 +335,8 @@ async function login(page) {
     await page.goto(`${BASE}${copperPage}`, { waitUntil: 'networkidle' });
     await checkScreen(page, 'published', [
       ...INLINE_INSETS,
-      ['code block', `${BAND} pre`],
-      ['callout', `${BAND} .callout`],
+      ['code block', `${BAND} .block-code_block__frame`],
+      ['callout', `${BAND}.block-callout > .block-inner-container`],
       ['table header', `${BAND} th`],
     ]);
     check(
@@ -378,9 +380,9 @@ async function login(page) {
       timeout: 10000,
     });
     const offered = await page.evaluate(() =>
-      [...document.querySelectorAll('#sidebar select[name="backgroundColor"] option')].map(
-        (option) => `${option.value}=${option.textContent.trim()}`,
-      ),
+      [...document.querySelectorAll('#sidebar select[name="backgroundColor"] option')]
+        .filter((option) => !['', '--NOVALUE--', 'none'].includes(option.value))
+        .map((option) => `${option.value}=${option.textContent.trim()}`),
     );
     check(offered.join() === OFFERED, `sidebar: the Background select offers ${offered.join()}`);
 

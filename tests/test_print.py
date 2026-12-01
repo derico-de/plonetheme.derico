@@ -42,7 +42,7 @@ RE_DISPLAYED_BY_THE_HEADER = (
 
 #: A banded block on the public view — the design's `.section`, whose frame
 #: the mockup closes up on paper.
-SECTION = '.aurora-blocks-view .block[class*="has--backgroundColor--"]'
+SECTION = ".aurora-blocks-view .block[data-style-background-color]"
 
 
 def _sheet():
@@ -136,6 +136,17 @@ class TestPrintSheet:
             "var(--derico-ground)"
         ]
         assert _values_for(".aurora-blocks-view", "--aurora-block-fg-dark") == ["var(--derico-ink)"]
+
+    def test_copper_prints_ink_on_ground_too(self):
+        """Copper's definition sets its properties inline on the block, so the
+        sheet re-points the hooks the definition reads, not the properties."""
+        for hook, token in {
+            "--derico-copper-band-ground": "var(--derico-ground)",
+            "--derico-copper-band-inset": "var(--derico-ground)",
+            "--derico-copper-band-ink": "var(--derico-ink)",
+            "--derico-copper-band-rule": "var(--derico-ink)",
+        }.items():
+            assert _values_for(".aurora-blocks-view", hook) == [token]
 
     def test_a_section_closes_up_on_paper(self):
         """The mockup's `.section { padding-block: 1.5rem }`. Every block
