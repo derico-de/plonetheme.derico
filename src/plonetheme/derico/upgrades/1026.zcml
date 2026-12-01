@@ -15,11 +15,10 @@
       destination="1026"
       profile="plonetheme.derico:default">
 
-    <genericsetup:upgradeDepends
+    <genericsetup:upgradeStep
         title="Offer copper as the second block background"
         description="Reorder the block_backgrounds record: grey, copper, accent, dark."
-        import_profile="plonetheme.derico.upgrades:1026"
-        import_steps="plone.app.registry"
+        handler=".v1026.import_1026"
         />
 
   </genericsetup:upgradeSteps>

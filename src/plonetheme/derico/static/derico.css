@@ -189,7 +189,7 @@ body:has(.aurora-blocks-view > .block:first-child.block-derico-hero) #section-by
 /* A colour change already separates two bands, so a band's edges stay at xl.
  * Inside a same-colour run only space does, so the gap opens to 3xl; text in a
  * run keeps Blicca's passage gap, the root's l. */
-.block[class*="has--backgroundColor--"] {
+.block[data-style-background-color] {
   --aurora-space-block: var(--plone-space-xl);
   --aurora-space-bleed: var(--plone-space-xl);
   --aurora-space-continued: var(--plone-space-3xl);
@@ -199,7 +199,7 @@ body:has(.aurora-blocks-view > .block:first-child.block-derico-hero) #section-by
   --aurora-space-bleed: 0px;
 }
 
-.block-h2[class*="has--backgroundColor--"]:not(.is-background-continuation) {
+.block-h2[data-style-background-color]:not(.is-background-continuation) {
   --aurora-h2-size: var(--clara-text-heading);
 }
 

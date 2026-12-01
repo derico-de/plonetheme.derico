@@ -3,16 +3,16 @@
  * because Blicca's sheet loads later and wins specificity ties. */
 
 /* Only blocks on the footer's own ground: ink-soft on a dark band fails AA. */
-.element-footerblocks :is(.block-p, .block-ul):not([class*="has--backgroundColor--"]):not([class*="has--backgroundColor--"] *) {
+.element-footerblocks :is(.block-p, .block-ul):not([data-style-background-color]):not([data-style-background-color] *) {
   font-size: var(--derico-text-label);
   color: var(--derico-ink-soft);
 }
 
 /* Setting a link colour shadows Clara's `a:hover`, so the hover is restated. */
-.element-footerblocks :is(.block-p, .block-ul):not([class*="has--backgroundColor--"]):not([class*="has--backgroundColor--"] *) a {
+.element-footerblocks :is(.block-p, .block-ul):not([data-style-background-color]):not([data-style-background-color] *) a {
   color: var(--derico-ink-soft);
 }
-.element-footerblocks :is(.block-p, .block-ul):not([class*="has--backgroundColor--"]):not([class*="has--backgroundColor--"] *) a:hover {
+.element-footerblocks :is(.block-p, .block-ul):not([data-style-background-color]):not([data-style-background-color] *) a:hover {
   color: var(--derico-copper-text);
 }
 

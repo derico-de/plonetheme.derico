@@ -174,8 +174,13 @@ clear. `tests/test_aurora_block_backgrounds.py` states that as a
 measurement, and fails the day the link step darkens enough to revisit it.
 
 The theme adds a fourth background of its own, **Copper**. `registry.xml`
-registers it second in Blicca's `block_backgrounds` record, after Grey, and
-`backgrounds.css` styles it on `.has--backgroundColor--copper`, with no
+writes the `backgroundColor` entry of Blicca's `block_style_fields` record, with
+Copper second, after Grey. The entry replaces Blicca's list, so it names grey,
+accent and dark too, with the styles Blicca ships. Copper's definition carries
+its custom properties (`--block-background`, `--block-foreground`, the
+`--aurora-*` tokens and `--copper-*`), which Blicca writes as inline style on
+the block, next to `data-style-background-color="copper"`. `backgrounds.css`
+keeps only what needs a selector, under that attribute, with no
 `--aurora-block-*` hook:
 
 | background | value | measured |
@@ -187,7 +192,9 @@ Every text token on it is that foreground, since `--derico-copper-text` and
 ground behind (code, callout, table header, highlight, kbd) goes darker instead,
 to `--derico-copper-text`, so the same ink reads there at 6.42:1. Rules step back
 to `--derico-copper-surface` (4.01:1). A Promo CTA inverts the band: near-white
-fill, `--derico-copper-text` label. In print the block is ink on ground.
+fill, `--derico-copper-text` label. In print the block is ink on ground: the definition reads the
+`--derico-copper-band-*` hooks, which `print.css` re-points, since a rule
+cannot outrank the inline style.
 
 ## The theme sheet
 

@@ -27,20 +27,31 @@
   </record>
 
   <!-- Blicca stays installed: nothing styles copper without derico.css. -->
-  <record name="plone.blicca.auroraeditor.block_backgrounds">
-    <value>
-      <element>
-        <element>grey</element>
-        <element>Grey</element>
-      </element>
-      <element>
-        <element>accent</element>
-        <element>Accent</element>
-      </element>
-      <element>
-        <element>dark</element>
-        <element>Dark</element>
-      </element>
+  <record name="plone.blicca.auroraeditor.block_style_fields">
+    <value purge="false">
+      <element key="backgroundColor">[
+  {"name": "grey", "label": "Grey",
+   "style": {"--block-background": "var(--aurora-block-bg-grey, #f1f5f9)"}},
+  {"name": "accent", "label": "Accent",
+   "style": {"--block-background": "var(--aurora-block-bg-accent, #e0f2fe)"}},
+  {"name": "dark", "label": "Dark",
+   "style": {
+     "--block-background": "var(--aurora-block-bg-dark, #1e293b)",
+     "--block-foreground": "var(--aurora-block-fg-dark, #f8fafc)",
+     "--aurora-text-accent-color": "var(--aurora-block-accent-dark, #fdba74)",
+     "--aurora-text-soft-color": "var(--aurora-block-fg-soft-dark, #cbd5e1)",
+     "--aurora-text-strong-color": "var(--block-foreground)",
+     "--aurora-toggle-chevron": "var(--block-foreground)",
+     "--aurora-todo-done-color": "var(--aurora-text-soft-color)",
+     "--aurora-divider": "var(--aurora-block-rule-dark, #64748b)",
+     "--aurora-quote-border": "var(--aurora-divider)",
+     "--aurora-table-border": "var(--aurora-divider)",
+     "--aurora-block-inset": "var(--aurora-block-inset-dark, color-mix(in oklab, var(--block-background) 75%, black))",
+     "--aurora-code-background": "var(--aurora-block-inset)",
+     "--aurora-callout-background": "var(--aurora-block-inset)",
+     "--aurora-table-header-background": "var(--aurora-block-inset)"
+   }}
+]</element>
     </value>
   </record>
 

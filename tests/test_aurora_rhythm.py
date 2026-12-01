@@ -64,7 +64,7 @@ def _frame_rules():
     """The frame rules: (selector, {token: value}) for every wrapper-scoped rule.
 
     Keyed on `.block`, not on `.block-`: a rule may name the background slot
-    alone (`.block[class*="has--backgroundColor--"]`), which is the frame that
+    alone (`.block[data-style-background-color]`), which is the frame that
     belongs to a band rather than to any one block type.
     """
     rules = []
@@ -257,7 +257,7 @@ def test_the_hero_wrapper_carries_no_bleed_frame():
 
 
 def test_a_heading_that_opens_a_band_is_the_section_step():
-    tokens = _frame('.block-h2[class*="has--backgroundColor--"]')
+    tokens = _frame(".block-h2[data-style-background-color]")
     assert tokens == {"--aurora-h2-size": "var(--clara-text-heading)"}
     # ...and only the OPENER: a continuation heading keeps the prose step
     selector = next(s for s, _ in _frame_rules() if ".block-h2" in s)
@@ -278,7 +278,7 @@ def test_a_colour_change_is_tighter_than_a_same_colour_run():
     its successor's background is 3xl. Blicca's default would be two xl
     edges; derico's 3xl is wider than that.
     """
-    tokens = _frame('.block[class*="has--backgroundColor--"]')
+    tokens = _frame(".block[data-style-background-color]")
     assert tokens == {
         "--aurora-space-block": "var(--plone-space-xl)",
         "--aurora-space-bleed": "var(--plone-space-xl)",
@@ -330,7 +330,7 @@ def test_blicca_reads_the_run_gaps_at_their_points_of_use():
         ]
     selector = (
         ":is(.aurora-blocks-view, [data-slate-editor]) "
-        '.block[class*="has--backgroundColor--"].is-background-continued'
+        ".block[data-style-background-color].is-background-continued"
     )
     values = css_tools.values_for(sheet, selector, "padding-block-end")
     expected = "var(--aurora-space-continued,calc(2*var(--aurora-separate-half)))"
@@ -391,9 +391,9 @@ def test_the_frame_fallbacks_precede_the_background_rules():
     ]
     assert addon_frames, "add-on blocks no longer read the theme's frame hook"
     for selector, inset in (
-        ('.block[class*="has--backgroundColor--"]', "--aurora-space-block"),
+        (".block[data-style-background-color]", "--aurora-space-block"),
         (
-            '.block.has--block-width--full[class*="has--backgroundColor--"]',
+            ".block.has--block-width--full[data-style-background-color]",
             "--aurora-space-bleed",
         ),
     ):

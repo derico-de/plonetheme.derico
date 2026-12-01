@@ -64,7 +64,7 @@ CHROME_TARGETS = {
 #: a rule for every block is a value, and a value belongs on `:root`.
 _WRAPPER_STAMP = (
     r"(?:"
-    r'\[class\*="has--backgroundColor--"\]'
+    r"\[data-style-background-color\]"
     r"|\.is-background-(?:continuation|continued)"
     r"|:not\(\.is-background-(?:continuation|continued)\)"
     r")"
