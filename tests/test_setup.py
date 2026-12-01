@@ -9,8 +9,14 @@ from plonetheme.derico.interfaces import IPlonethemeDericoLayer
 
 
 BUNDLE = "plone.bundles/plonetheme-derico"
-BACKGROUNDS = "plone.blicca.auroraeditor.block_backgrounds"
-BUILT_IN_BACKGROUNDS = [("grey", "Grey"), ("accent", "Accent"), ("dark", "Dark")]
+STYLE_FIELDS = "plone.blicca.auroraeditor.block_style_fields"
+BUILT_IN_BACKGROUNDS = ["grey", "accent", "dark"]
+
+
+def background_names():
+    """The names the `backgroundColor` style field offers, in picker order."""
+    definitions = api.portal.get_registry_record(STYLE_FIELDS)["backgroundColor"]
+    return [definition["name"] for definition in definitions]
 
 
 class TestSetup:
@@ -73,12 +79,17 @@ class TestSetup:
         assert not api.portal.get_registry_record(f"{BUNDLE}.jscompilation", default="")
 
     def test_offers_copper_second(self):
-        assert api.portal.get_registry_record(BACKGROUNDS) == [
-            ("grey", "Grey"),
-            ("copper", "Copper"),
-            ("accent", "Accent"),
-            ("dark", "Dark"),
-        ]
+        assert background_names() == ["grey", "copper", "accent", "dark"]
+
+    def test_copper_carries_its_style_and_label(self):
+        definitions = api.portal.get_registry_record(STYLE_FIELDS)["backgroundColor"]
+        (copper,) = [d for d in definitions if d["name"] == "copper"]
+        assert copper["label"] == "Copper"
+        assert copper["style"]["--block-foreground"].endswith("var(--derico-on-copper))")
+
+    def test_keeps_the_other_style_fields(self):
+        fields = api.portal.get_registry_record(STYLE_FIELDS)
+        assert {"blockWidth", "blockStyle"} <= set(fields)
 
     def test_site_logo_is_the_derico_mark(self):
         from plone.formwidget.namedfile.converter import b64decode_file
@@ -171,7 +182,7 @@ class TestUninstall:
 
     def test_copper_is_no_longer_offered(self):
         """Without derico.css nothing would paint it."""
-        assert api.portal.get_registry_record(BACKGROUNDS) == BUILT_IN_BACKGROUNDS
+        assert background_names() == BUILT_IN_BACKGROUNDS
 
     def test_bundle_records_removed(self):
         """No orphaned bundle: derico.css must stop loading after uninstall."""

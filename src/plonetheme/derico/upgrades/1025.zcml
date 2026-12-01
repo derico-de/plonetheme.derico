@@ -21,11 +21,10 @@
         handler=".v1025.upgrade"
         />
 
-    <genericsetup:upgradeDepends
+    <genericsetup:upgradeStep
         title="Register the copper block background"
         description="Offer copper next to Blicca's grey, accent and dark in the block_backgrounds record."
-        import_profile="plonetheme.derico.upgrades:1025"
-        import_steps="plone.app.registry"
+        handler=".v1025.import_1025"
         />
 
   </genericsetup:upgradeSteps>

@@ -64,6 +64,7 @@ class HiddenProfiles:
             "plonetheme.derico.upgrades:1024",
             "plonetheme.derico.upgrades:1025",
             "plonetheme.derico.upgrades:1026",
+            "plonetheme.derico.upgrades:1027",
         ]
 
 
