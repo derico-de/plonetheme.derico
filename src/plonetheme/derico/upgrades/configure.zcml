@@ -27,4 +27,6 @@
 
   <include file="1027.zcml" />
 
+  <include file="1028.zcml" />
+
 </configure>

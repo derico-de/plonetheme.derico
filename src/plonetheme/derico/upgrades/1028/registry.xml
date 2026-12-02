@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<registry>
+
+  <record name="plone.blicca.auroraeditor.block_style_fields">
+    <value purge="false">
+      <element key="theme">[
+  {"name": "grey", "label": "Grey",
+   "style": {"--block-background": "var(--aurora-block-bg-grey, #f1f5f9)"}},
+  {"name": "copper", "label": "Copper",
+   "style": {
+     "--copper-inset": "var(--derico-copper-band-inset, var(--derico-copper-text))",
+     "--copper-rule": "var(--derico-copper-band-rule, var(--derico-copper-surface))",
+     "--block-background": "var(--derico-copper-band-ground, var(--derico-copper))",
+     "--block-foreground": "var(--derico-copper-band-ink, var(--derico-on-copper))",
+     "--aurora-text-accent-color": "var(--block-foreground)",
+     "--aurora-text-soft-color": "var(--block-foreground)",
+     "--aurora-text-strong-color": "var(--block-foreground)",
+     "--aurora-toggle-chevron": "var(--block-foreground)",
+     "--aurora-divider": "var(--copper-rule)",
+     "--aurora-quote-border": "var(--copper-rule)",
+     "--aurora-table-border": "var(--copper-rule)",
+     "--aurora-code-background": "var(--copper-inset)",
+     "--aurora-callout-background": "var(--copper-inset)",
+     "--aurora-table-header-background": "var(--copper-inset)"
+   }},
+  {"name": "accent", "label": "Accent",
+   "style": {"--block-background": "var(--aurora-block-bg-accent, #e0f2fe)"}},
+  {"name": "dark", "label": "Dark",
+   "style": {
+     "--block-background": "var(--aurora-block-bg-dark, #1e293b)",
+     "--block-foreground": "var(--aurora-block-fg-dark, #f8fafc)",
+     "--aurora-text-accent-color": "var(--aurora-block-accent-dark, #fdba74)",
+     "--aurora-text-soft-color": "var(--aurora-block-fg-soft-dark, #cbd5e1)",
+     "--aurora-text-strong-color": "var(--block-foreground)",
+     "--aurora-toggle-chevron": "var(--block-foreground)",
+     "--aurora-todo-done-color": "var(--aurora-text-soft-color)",
+     "--aurora-divider": "var(--aurora-block-rule-dark, #64748b)",
+     "--aurora-quote-border": "var(--aurora-divider)",
+     "--aurora-table-border": "var(--aurora-divider)",
+     "--aurora-block-inset": "var(--aurora-block-inset-dark, color-mix(in oklab, var(--block-background) 75%, black))",
+     "--aurora-code-background": "var(--aurora-block-inset)",
+     "--aurora-callout-background": "var(--aurora-block-inset)",
+     "--aurora-table-header-background": "var(--aurora-block-inset)"
+   }}
+]</element>
+    </value>
+  </record>
+
+</registry>
