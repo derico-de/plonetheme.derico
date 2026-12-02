@@ -2,6 +2,7 @@
 
 ## 1.0.0a1 (unreleased)
 
+- Rename copper's entry in Blicca's `block_style_fields` record from `backgroundColor` to `theme`, and select on `data-style-theme` instead of `data-style-background-color` in `backgrounds.css`, `derico.css`, `footer.css` and `print.css`. Upgrade step 1028 runs Blicca's upgrade 1014 first, which moves the entry and the stored blocks, then drops a `backgroundColor` entry step 1027 wrote after it and writes copper into `theme`. Needs a `plone.blicca.auroraeditor` with profile version 1014.
 - Move the Copper background to Blicca's `block_style_fields` record and its `data-style-background-color` attribute, which replace the `block_backgrounds` record and the `has--backgroundColor--<id>` class. Copper's custom properties live in its definition; `backgrounds.css`, `derico.css`, `footer.css` and `print.css` select on the attribute. Upgrade step 1027 runs Blicca's upgrade 1012 first, then writes the entry; steps 1025 and 1026 skip a site whose `block_backgrounds` record Blicca has already removed. Needs a `plone.blicca.auroraeditor` with `block_style_fields` (profile version 1012).
 - The e2e fixtures store the page body in the `main` region with
   `"@type": "plate"`, and keep it out of `blocks_layout`, as the editor

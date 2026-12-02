@@ -151,10 +151,10 @@ and the three long space steps. Each one carries its reason in `derico.css`.
 Clara's amber is light enough to take an ink label, copper is not — ink on
 copper measures 3.63:1, so the near-white label is required, not preferred.
 
-### Aurora block backgrounds
+### Aurora block themes
 
 Clara is not the only upstream the token layer writes to. Blicca's
-`backgroundColor` style field lets an author put any Aurora block on a
+`theme` style field lets an author put any Aurora block on a
 **named** palette slot — never on a colour — and reads one
 `--aurora-block-*` custom property per slot, with a generic slate baked in
 as the fallback. `derico.css` fills all three:
@@ -174,12 +174,12 @@ clear. `tests/test_aurora_block_backgrounds.py` states that as a
 measurement, and fails the day the link step darkens enough to revisit it.
 
 The theme adds a fourth background of its own, **Copper**. `registry.xml`
-writes the `backgroundColor` entry of Blicca's `block_style_fields` record, with
+writes the `theme` entry of Blicca's `block_style_fields` record, with
 Copper second, after Grey. The entry replaces Blicca's list, so it names grey,
 accent and dark too, with the styles Blicca ships. Copper's definition carries
 its custom properties (`--block-background`, `--block-foreground`, the
 `--aurora-*` tokens and `--copper-*`), which Blicca writes as inline style on
-the block, next to `data-style-background-color="copper"`. `backgrounds.css`
+the block, next to `data-style-theme="copper"`. `backgrounds.css`
 keeps only what needs a selector, under that attribute, with no
 `--aurora-block-*` hook:
 
