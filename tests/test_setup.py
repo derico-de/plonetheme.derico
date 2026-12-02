@@ -14,8 +14,8 @@ BUILT_IN_BACKGROUNDS = ["grey", "accent", "dark"]
 
 
 def background_names():
-    """The names the `backgroundColor` style field offers, in picker order."""
-    definitions = api.portal.get_registry_record(STYLE_FIELDS)["backgroundColor"]
+    """The names the `theme` style field offers, in picker order."""
+    definitions = api.portal.get_registry_record(STYLE_FIELDS)["theme"]
     return [definition["name"] for definition in definitions]
 
 
@@ -82,7 +82,7 @@ class TestSetup:
         assert background_names() == ["grey", "copper", "accent", "dark"]
 
     def test_copper_carries_its_style_and_label(self):
-        definitions = api.portal.get_registry_record(STYLE_FIELDS)["backgroundColor"]
+        definitions = api.portal.get_registry_record(STYLE_FIELDS)["theme"]
         (copper,) = [d for d in definitions if d["name"] == "copper"]
         assert copper["label"] == "Copper"
         assert copper["style"]["--block-foreground"].endswith("var(--derico-on-copper))")

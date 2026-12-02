@@ -12,7 +12,7 @@
  * - the hero's action row loses to the theme in print, although the block's
  *   own scoped sheet places it (specificity, not load order — see the
  *   sheet's header);
- * - the Dark slot prints ink on ground: the `[data-style-background-color="dark"]`
+ * - the Dark slot prints ink on ground: the `[data-style-theme="dark"]`
  *   wrapper's `var(--aurora-block-fg-dark)` resolves through the re-pointed
  *   token on `.aurora-blocks-view`;
  * - a link prints in the running ink, underlined, with its address after it.
@@ -78,7 +78,7 @@ async function buildPrintPage(base, fixture) {
         value: [
           {
             type: 'p',
-            backgroundColor: 'dark',
+            theme: 'dark',
             children: [
               { text: 'Read ' },
               { type: 'a', url: EXTERNAL, children: [{ text: 'elsewhere' }] },
@@ -177,7 +177,7 @@ const style = (page, selector, property, pseudo = null) =>
     /* Blicca paints the band on the wrapper's `::before`, bled to the
      * viewport; the foreground is set on the wrapper itself. */
     const band = () =>
-      style(page, '.block[data-style-background-color="dark"]', 'background-color', '::before');
+      style(page, '.block[data-style-theme="dark"]', 'background-color', '::before');
     const screenBand = await band();
     check(
       screenBand !== null && screenBand !== (await ground()),
@@ -204,15 +204,15 @@ const style = (page, selector, property, pseudo = null) =>
       `in print the content header is framed by the m step (${m})`,
     );
     check(
-      (await style(page, '.block[data-style-background-color="dark"]', 'padding-block-start')) === m,
+      (await style(page, '.block[data-style-theme="dark"]', 'padding-block-start')) === m,
       'in print the dark band closes up to the m step',
     );
     check((await band()) === (await ground()), 'in print the dark slot is on ground');
     check(
-      (await style(page, '.block[data-style-background-color="dark"] p', 'color')) === (await ink()),
+      (await style(page, '.block[data-style-theme="dark"] p', 'color')) === (await ink()),
       "in print the dark slot's text is ink",
     );
-    const external = `.block[data-style-background-color="dark"] a[href="${EXTERNAL}"]`;
+    const external = `.block[data-style-theme="dark"] a[href="${EXTERNAL}"]`;
     check(
       (await style(page, external, 'color')) === (await ink()),
       'in print a link is in the running ink',
@@ -225,7 +225,7 @@ const style = (page, selector, property, pseudo = null) =>
       (await style(page, external, 'content', '::after')) === `" (${EXTERNAL})"`,
       'in print an external link prints its address',
     );
-    const internal = `.block[data-style-background-color="dark"] a[href="${fixture.urls.contact}"]`;
+    const internal = `.block[data-style-theme="dark"] a[href="${fixture.urls.contact}"]`;
     check(
       (await style(page, internal, 'content', '::after')) === `" (${fixture.urls.contact})"`,
       'in print an internal link prints its address too (Plone writes it absolute)',
