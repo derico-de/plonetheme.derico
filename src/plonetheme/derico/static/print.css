@@ -48,12 +48,12 @@
   /* Close up section frames. Declared twice to match both places Blicca's
      tokens are set (`:root` and the banded wrapper). */
   .aurora-blocks-view,
-  .aurora-blocks-view .block[data-style-background-color] {
+  .aurora-blocks-view .block[data-style-theme] {
     --aurora-space-block: var(--plone-space-m);
     --aurora-space-bleed: var(--plone-space-m);
   }
 
-  .aurora-blocks-view .block[data-style-background-color] {
+  .aurora-blocks-view .block[data-style-theme] {
     --aurora-space-continued: var(--plone-space-m);
     --aurora-space-passage: var(--plone-space-m);
   }

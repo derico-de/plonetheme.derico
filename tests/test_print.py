@@ -42,7 +42,7 @@ RE_DISPLAYED_BY_THE_HEADER = (
 
 #: A banded block on the public view — the design's `.section`, whose frame
 #: the mockup closes up on paper.
-SECTION = ".aurora-blocks-view .block[data-style-background-color]"
+SECTION = ".aurora-blocks-view .block[data-style-theme]"
 
 
 def _sheet():
