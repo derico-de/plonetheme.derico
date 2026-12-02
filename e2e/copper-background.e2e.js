@@ -41,7 +41,7 @@ const BASE = (
 const EXECUTABLE = process.env.DERICO_E2E_CHROMIUM || process.env.AURORA_E2E_CHROMIUM;
 
 const COPPER_PAGE_ID = 'copper-page';
-const BAND = '.block[data-style-background-color="copper"]';
+const BAND = '.block[data-style-theme="copper"]';
 // The select also offers an empty and a "no value" entry, whose labels follow
 // the UI language; only the definitions' own entries are compared.
 const OFFERED = 'grey=Grey,copper=Copper,accent=Accent,dark=Dark';
@@ -56,7 +56,7 @@ function check(condition, message) {
   }
 }
 
-const onCopper = (node) => ({ backgroundColor: 'copper', ...node });
+const onCopper = (node) => ({ theme: 'copper', ...node });
 const paragraph = (text, textStyle) =>
   onCopper({ type: 'p', ...(textStyle && { textStyle }), children: [{ text }] });
 
@@ -375,12 +375,12 @@ async function login(page) {
     );
 
     await page.locator(`[data-slate-editor] ${BAND}[data-block-type="p"]`).first().click();
-    await page.waitForSelector('#sidebar select[name="backgroundColor"] option[value="copper"]', {
+    await page.waitForSelector('#sidebar select[name="theme"] option[value="copper"]', {
       state: 'attached',
       timeout: 10000,
     });
     const offered = await page.evaluate(() =>
-      [...document.querySelectorAll('#sidebar select[name="backgroundColor"] option')]
+      [...document.querySelectorAll('#sidebar select[name="theme"] option')]
         .filter((option) => !['', '--NOVALUE--', 'none'].includes(option.value))
         .map((option) => `${option.value}=${option.textContent.trim()}`),
     );

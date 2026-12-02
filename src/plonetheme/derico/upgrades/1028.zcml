@@ -1,0 +1,33 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+    i18n_domain="plonetheme.derico">
+
+  <genericsetup:registerProfile
+      name="1028"
+      title="plonetheme.derico: upgrade to 1028"
+      directory="1028"
+      provides="Products.GenericSetup.interfaces.EXTENSION"
+      />
+
+  <genericsetup:upgradeSteps
+      source="1027"
+      destination="1028"
+      profile="plonetheme.derico:default">
+
+    <genericsetup:upgradeStep
+        title="Run Blicca's pending upgrades"
+        description="Blicca's upgrade 1014 renames backgroundColor to theme in block_style_fields and in the stored blocks; a backgroundColor entry step 1027 wrote after it is dropped."
+        handler=".v1028.upgrade"
+        />
+
+    <genericsetup:upgradeDepends
+        title="Write copper into the theme entry"
+        description="Write the theme entry: grey, copper with its custom properties, accent, dark."
+        import_profile="plonetheme.derico.upgrades:1028"
+        import_steps="plone.app.registry"
+        />
+
+  </genericsetup:upgradeSteps>
+
+</configure>

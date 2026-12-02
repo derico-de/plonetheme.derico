@@ -1,6 +1,6 @@
-"""derico's values for Blicca's `backgroundColor` palette.
+"""derico's values for Blicca's `theme` palette.
 
-The `backgroundColor` style field is a contract split across three packages:
+The `theme` style field is a contract split across three packages:
 Blicca names the slots and reads an `--aurora-block-*` custom property per
 slot, the theme supplies the values, and the author picks a slot by name in
 the block's settings. Nothing in that chain fails loudly on its own — an
@@ -9,7 +9,7 @@ name Blicca never publishes silently paints nothing at all. These tests are
 where it fails instead.
 
 Blicca's half is read from the package rather than restated:
-the `backgroundColor` definitions in its registry.xml carry the built-in slots
+the `theme` definitions in its registry.xml carry the built-in slots
 on both surfaces, so a renamed or added slot shows up here as a failure rather than as a picker
 entry that does not paint.
 """
@@ -52,17 +52,15 @@ def _effective():
 
 
 def _background_entry(registry_xml):
-    """The JSON list inside a registry.xml's `backgroundColor` element."""
-    entry = re.search(r'<element key="backgroundColor"[^>]*>(.*?)</element>', registry_xml, re.S)
+    """The JSON list inside a registry.xml's `theme` element."""
+    entry = re.search(r'<element key="theme"[^>]*>(.*?)</element>', registry_xml, re.S)
     return json.loads(entry.group(1))
 
 
 def _blicca_definitions():
-    """Blicca's shipped `backgroundColor` definitions, from its profile's registry.xml."""
+    """Blicca's shipped `theme` definitions, from its profile's registry.xml."""
     registry = Path(blicca.__file__).parent / "profiles/default/registry.xml"
-    entry = re.search(
-        r'<element key="backgroundColor"[^>]*>(.*?)</element>', registry.read_text(), re.S
-    )
+    entry = re.search(r'<element key="theme"[^>]*>(.*?)</element>', registry.read_text(), re.S)
     return json.loads(entry.group(1))
 
 
@@ -209,7 +207,7 @@ def test_the_committed_band_is_not_offered_as_a_slot():
 # Copper: defined in the registry by the theme, styled by the theme
 # --------------------------------------------------------------------------
 
-COPPER = '[data-style-background-color="copper"]'
+COPPER = '[data-style-theme="copper"]'
 REGISTRY_XML = css_tools.STATIC.parent / "profiles/default/registry.xml"
 BACKGROUNDS_CSS = (css_tools.STATIC / "backgrounds.css").read_text()
 
@@ -233,10 +231,8 @@ COPPER_PAIRS = [
 
 
 def _definitions():
-    """The theme's `backgroundColor` entry, as the profile registers it."""
-    entry = re.search(
-        r'<element key="backgroundColor"[^>]*>(.*?)</element>', REGISTRY_XML.read_text(), re.S
-    )
+    """The theme's `theme` entry, as the profile registers it."""
+    entry = re.search(r'<element key="theme"[^>]*>(.*?)</element>', REGISTRY_XML.read_text(), re.S)
     return json.loads(entry.group(1))
 
 
@@ -273,7 +269,7 @@ def test_copper_paints_the_brand_copper():
 
 
 def test_copper_cta_inverts_the_band():
-    button = '.block[data-style-background-color="copper"] .promo .promo-cta-button'
+    button = '.block[data-style-theme="copper"] .promo .promo-cta-button'
     assert css_tools.values_for(BACKGROUNDS_CSS, button, "color") == ["var(--derico-copper-text)"]
     assert css_tools.values_for(BACKGROUNDS_CSS, button, "background") == [
         "var(--block-foreground)"

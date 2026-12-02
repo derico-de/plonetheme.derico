@@ -58,13 +58,13 @@
     <value key="weight">110</value>
   </records>
 
-  <!-- Blicca's backgrounds with copper second. The entry is replaced as a
+  <!-- Blicca's block themes with copper second. The entry is replaced as a
        whole (the value keeps the other fields), so grey, accent and dark are
        listed too, with the styles Blicca ships. Copper's tokens are inline
        style on the block; backgrounds.css keeps what needs selectors. -->
   <record name="plone.blicca.auroraeditor.block_style_fields">
     <value purge="false">
-      <element key="backgroundColor">[
+      <element key="theme">[
   {"name": "grey", "label": "Grey",
    "style": {"--block-background": "var(--aurora-block-bg-grey, #f1f5f9)"}},
   {"name": "copper", "label": "Copper",

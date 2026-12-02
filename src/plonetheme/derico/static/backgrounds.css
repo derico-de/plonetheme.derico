@@ -1,5 +1,5 @@
 /* The copper background. Its custom properties (--block-background, the
- * --aurora-* tokens, --copper-*) live in the `backgroundColor` definition in
+ * --aurora-* tokens, --copper-*) live in the `theme` definition in
  * registry.xml, which Blicca writes as inline style on the block; this sheet
  * keeps what needs selectors. All text is one ink, the foreground (4.60:1,
  * where copper-text and ground-soft both fail). What Blicca paints a light
@@ -10,7 +10,7 @@
  * deliberate colour winning. Skips the empty teaser's placeholder, the content
  * browser and the canvas's action discs, which paint their own light ground. */
 :is(.aurora-blocks-view, [data-slate-editor])
-  .block[data-style-background-color="copper"]
+  .block[data-style-theme="copper"]
   :where(
     :not(
       .block-teaser__placeholder,
@@ -27,18 +27,18 @@
 /* A canvas link is `.slate-a.text-primary`, and Bootstrap's layered
  * `.text-primary { color: ... !important }` outranks any rule here. Only the
  * token it reads is left to re-point: --derico-on-copper in rgb. */
-[data-style-background-color="copper"] .slate-a {
+[data-style-theme="copper"] .slate-a {
   --bs-primary-rgb: 254, 251, 249;
   text-decoration-color: currentColor;
 }
 
 /* A link keeps its colour under the pointer: there is no second ink to turn to. */
-.block[data-style-background-color="copper"] a:hover {
+.block[data-style-theme="copper"] a:hover {
   text-decoration-thickness: 2px;
 }
 
 /* Inline marks, each with a light ground of its own from Bootstrap or the canvas. */
-.block[data-style-background-color="copper"] :is(mark, kbd, :not(pre) > code) {
+.block[data-style-theme="copper"] :is(mark, kbd, :not(pre) > code) {
   padding-inline: 0.3em;
   --bs-border-color: transparent; /* Bootstrap's .border is !important. */
   background-color: var(--copper-inset);
@@ -46,23 +46,23 @@
 }
 
 /* The canvas paints these with its own utilities, not with Blicca's tokens. */
-[data-slate-editor] .block-callout[data-style-background-color="copper"] > .block-inner-container,
-[data-slate-editor] [data-style-background-color="copper"] :has(> pre),
-[data-slate-editor] [data-style-background-color="copper"] th {
+[data-slate-editor] .block-callout[data-style-theme="copper"] > .block-inner-container,
+[data-slate-editor] [data-style-theme="copper"] :has(> pre),
+[data-slate-editor] [data-style-theme="copper"] th {
   background-color: var(--copper-inset);
 }
-[data-slate-editor] [data-style-background-color="copper"] td {
+[data-slate-editor] [data-style-theme="copper"] td {
   background-color: transparent;
 }
-[data-slate-editor] [data-style-background-color="copper"] :is(.slate-td, .slate-th) {
+[data-slate-editor] [data-style-theme="copper"] :is(.slate-td, .slate-th) {
   --border: var(--copper-rule);
 }
 
 /* A copper CTA would melt into the band, so the button inverts it. */
-.block[data-style-background-color="copper"] .promo .promo-cta-button {
+.block[data-style-theme="copper"] .promo .promo-cta-button {
   color: var(--derico-copper-text);
   background: var(--block-foreground);
 }
-.block[data-style-background-color="copper"] .promo .promo-cta-button:hover {
+.block[data-style-theme="copper"] .promo .promo-cta-button:hover {
   background: var(--derico-copper-surface);
 }
