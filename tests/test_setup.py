@@ -89,7 +89,7 @@ class TestSetup:
 
     def test_keeps_the_other_style_fields(self):
         fields = api.portal.get_registry_record(STYLE_FIELDS)
-        assert {"blockWidth", "blockStyle"} <= set(fields)
+        assert {"blockWidth", "align"} <= set(fields)
 
     def test_site_logo_is_the_derico_mark(self):
         from plone.formwidget.namedfile.converter import b64decode_file
