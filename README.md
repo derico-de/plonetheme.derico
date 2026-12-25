@@ -17,10 +17,11 @@ editor-side JavaScript. The Derico Hero and the Derico Page Header. Their source
 Node, but changing a block requires a rebuild.
 
 ```
-plone.pageletlayout   rendering machinery + markup contract, no CSS
+Plone Blicca          the stock templates, viewlet managers and viewlets
       ↑
-plonetheme.clara      the one compiled bundle: @layer, Bootstrap 5.3,
-                      primitives, --bs-* bridge, components, token defaults
+plonetheme.clara      patches for them (weave.xml, through plone.weaver) and the
+                      one compiled bundle: @layer, Bootstrap 5.3, primitives,
+                      --bs-* bridge, components, token defaults
       ↑
 plonetheme.derico     :root tokens, a logo, the search box, and the brand blocks
 ```
@@ -32,7 +33,7 @@ uv sync --extra test        # sibling checkouts via [tool.uv.sources]
 ```
 
 Then install *Plonetheme Derico* from the Add-ons control panel. It pulls in
-Clara, which pulls in `plone.pageletlayout`.
+Clara. Clara's patches apply here too: derico's browser layer extends Clara's.
 
 ## The design
 
@@ -242,10 +243,10 @@ a single magnifier. The values are still tokens — every colour, step and face
 in the sheet is a `--derico-*` or `--plone-*` name — but the rules are
 component rules.
 
-The widths below are the LAYOUT's, not the viewport's: `.plone-layout` is a
-query container (`container-name: derico-page`) and every switch in the sheet
+The widths below are the HEADER's, not the viewport's: `#portal-top` is a
+query container (`container-name: derico-header`) and every switch in the sheet
 is an `@container` query. While the toolbar rail is expanded the body pads the
-layout by 220px, so a logged-in editor at a 1120px viewport has a 900px header
+page by 220px, so a logged-in editor at a 1120px viewport has a 900px header
 and gets the compact bar — the same reason the hero block queries its own box.
 
 | width | header |
@@ -274,26 +275,24 @@ places and dresses it.
 
 ## The footer
 
-All three stock footer rows are hidden (profile version 1011), because the
-design closes a page with its own band — the wordmark line, the postal
-address, phone, email and the Impressum link — authored as footer blocks.
+The stock footer viewlet, `plone.footer`, is hidden, because the design closes a
+page with its own band: the wordmark line, the postal address, phone, email and
+the Impressum link, authored as footer blocks. The viewlet renders the footer
+portlets, which on a fresh site are:
 
-| row | why it goes |
+| portlet | why it goes |
 |---|---|
-| `siteactions` | Sitemap / Accessibility / Contact, straight from `portal_actions`. Authored content here: the Actions block puts a category of portal actions on a page as designed links, so the stock row renders them twice |
-| `copyright` | Plone's own copyright and GPL notice, not derico's signature |
-| `colophon` | the „Powered by Plone" badge |
+| site actions | Sitemap / Accessibility / Contact, straight from `portal_actions`. Authored content here: the Actions block puts a category of portal actions on a page as designed links, so the stock row renders them twice |
+| copyright | Plone's own copyright and GPL notice, not derico's signature |
+| colophon | the „Powered by Plone" badge |
 
 Nothing about Plone's licence obliges either attribution row to be on the
 page; the attribution that matters is in the source and the package metadata,
 which this does not touch.
 
-**Hidden, not removed from the order** — hiding is what the layout manager
-offers for an element it should keep knowing about, so
-`@@manage-layout-viewlets` shows each row as hidden and can put it back, and
-the base package's parity test still finds the names in the stored sequence.
-`profiles/uninstall/viewlets.xml` un-hides all three, so a site that drops the
-theme gets its stock footer back.
+**Hidden, not removed:** `@@manage-viewlets` shows the viewlet as hidden and can
+put it back, and the portlets stay assigned. `profiles/uninstall/viewlets.xml`
+un-hides it, so a site that drops the theme gets its stock footer back.
 
 ### The band
 
@@ -418,4 +417,4 @@ GPL-2.0-or-later
 
 ## Author
 
-Maik Derstappen <md@derico.de>
+Maik Derstappen, [derico.de](https://derico.de), <md@derico.de>
