@@ -103,6 +103,12 @@
   resize: none;
   field-sizing: content;
 }
+.derico-page-header .page-header__measure {
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
 .derico-page-header .page-header__input::placeholder {
   color: GrayText;
   font-style: italic;

@@ -41,7 +41,7 @@ export function InlineField({ value, onChange, label, line = false }: InlineFiel
     element.style.height = `${element.scrollHeight}px`;
   }, [value]);
 
-  return (
+  const control = (
     <textarea
       ref={ref}
       className="page-header__input"
@@ -64,6 +64,16 @@ export function InlineField({ value, onChange, label, line = false }: InlineFiel
       onCut={stop}
       onDrop={stop}
     />
+  );
+  if (!line) return control;
+  // A textarea has no longest word to size the heading by; this copy has.
+  return (
+    <>
+      {control}
+      <span className="page-header__measure" aria-hidden="true">
+        {value}
+      </span>
+    </>
   );
 }
 
