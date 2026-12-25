@@ -25,10 +25,10 @@ PRINT_CSS = css_tools.STATIC / "print.css"
 #: would be noise — the theme's standing rule is that a rule earns its place
 #: only when nothing else can reach the thing it styles.
 HIDDEN_BY_CLARA = {
-    ".element-anontools",
+    "#portal-anontools",
     ".element-language",
     ".element-subnav",
-    ".element-siteactions",
+    ".actions-site_actions",
 }
 
 #: Clara's print block names these two as well, but header.css re-displays
@@ -36,8 +36,8 @@ HIDDEN_BY_CLARA = {
 #: unlayered beats Clara's layered `none`. A sheet of paper is narrower than
 #: 64rem, so the print sheet has to take them itself.
 RE_DISPLAYED_BY_THE_HEADER = (
-    ".plone-layout .element-globalnav",
-    ".plone-layout .element-searchbox",
+    "#portal-top .element-globalnav",
+    "#portal-top #portal-searchbox",
 )
 
 #: A banded block on the public view — the design's `.section`, whose frame
@@ -85,9 +85,9 @@ class TestPrintSheet:
         element, which also holds the design's `.contact-band` — the closing
         Promo on a band."""
         for element in (
-            ".element-logo",
-            ".element-breadcrumbs",
-            ".element-portalfooter",
+            "#portal-logo",
+            "#portal-breadcrumbs",
+            "#portal-footer-wrapper",
             ".element-footerblocks",
         ):
             assert _values_for(element, "display") == ["none"], element
@@ -102,7 +102,7 @@ class TestPrintSheet:
     def test_the_header_elements_the_header_sheet_re_displays_go(self):
         """The menu pill and the magnifier: hidden by Clara in a layer,
         shown again by header.css unlayered below 64rem — which is every
-        sheet of paper. One class deeper than header.css's `.element-*`
+        sheet of paper. One id deeper than header.css's own
         rule, so specificity settles it rather than bundle order."""
         for element in RE_DISPLAYED_BY_THE_HEADER:
             assert _values_for(element, "display") == ["none"], element

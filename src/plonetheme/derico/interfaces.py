@@ -1,13 +1,11 @@
 """Module where all interfaces, events and exceptions live."""
 
-from plone.pageletlayout.interfaces import IPlonePageletlayoutLayer
+from plonetheme.clara.interfaces import IPlonethemeClaraLayer
 
 
-class IPlonethemeDericoLayer(IPlonePageletlayoutLayer):
+class IPlonethemeDericoLayer(IPlonethemeClaraLayer):
     """Marker interface that defines a browser layer.
 
-    Extends the pagelet-layout layer, as Clara's does, so a chrome pagelet
-    derico registers under a base provider name on this layer is
-    unambiguously more specific than both the base registration and
-    Clara's: the searchbox override in browser/configure.zcml relies on it.
+    Extends Clara's layer, so Clara's viewlets and template patches apply and
+    a registration on this layer wins over Clara's.
     """

@@ -44,8 +44,7 @@ needs_block_sheets = css_tools.needs_block_sheets
 #: component rule still does.
 CHROME_PREFIX = "body:has(.aurora-blocks-view > .block:first-child.block-derico-hero)"
 CHROME_TARGETS = {
-    ".element-breadcrumbs",
-    ".element-byline",
+    "#portal-breadcrumbs",
     "#section-byline",
 }
 

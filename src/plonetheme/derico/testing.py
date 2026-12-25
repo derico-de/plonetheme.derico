@@ -7,8 +7,8 @@ import collective.fragmentsblock
 import plone.app.caching
 import plone.app.theming
 import plone.blicca.auroraeditor
-import plone.pageletlayout
 import plone.restapi
+import plone.weaver
 from plone import api
 from plone.app.testing import FunctionalTesting
 from plone.app.testing import IntegrationTesting
@@ -31,14 +31,13 @@ class PlonethemeDericoLayer(PloneSandboxLayer):
         os.environ.setdefault("zope_i18n_compile_mo_files", "true")
         self.loadZCML(package=plone.app.theming)
         self.loadZCML(package=plone.restapi)
-        # derico is a token layer on Clara, which is itself a theme on
-        # plone.pageletlayout. z3c.autoinclude wires this up in a real
+        # derico is a token layer on Clara, which patches the stock templates
+        # through plone.weaver. z3c.autoinclude wires this up in a real
         # instance; the sandbox layer has to load the chain by hand so
         # profile-plonetheme.clara:default exists when derico's
         # dependency-profile install asks for it.
-        self.loadZCML(package=plone.pageletlayout)
         self.loadZCML(package=plonetheme.clara)
-        self.loadZCML(name="overrides.zcml", package=plonetheme.clara)
+        self.loadZCML(name="overrides.zcml", package=plone.weaver)
         # The brand blocks' host, and the same story: derico's profile depends
         # on `profile-plone.blicca.auroraeditor:default`, which only exists
         # once its ZCML has been read.

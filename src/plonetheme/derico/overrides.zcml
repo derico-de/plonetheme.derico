@@ -7,10 +7,8 @@
        every site of the instance, also one without derico installed, such
        as a stock Blicca site. It replaces plone.app.content's registration
        (same name, context and permission), so it has to be an override
-       without a browser layer. A site with plone.pageletlayout's layer
-       gets that add-on's pagelet instead; derico's own sites win it back
-       through browser/configure.zcml. plone.autoinclude loads this file
-       for every add-on targeting "plone". -->
+       without a browser layer. plone.autoinclude loads this file for every
+       add-on targeting "plone". -->
   <browser:page
       name="folder_contents"
       for="Products.CMFCore.interfaces.IFolderish"

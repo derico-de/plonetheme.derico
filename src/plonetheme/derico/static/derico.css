@@ -116,8 +116,7 @@
 
 /* A hero as first block sits flush under the header, so the chrome above it
  * goes. Public view only: `@@aurora-edit` emits no `.aurora-blocks-view`. */
-body:has(.aurora-blocks-view > .block:first-child.block-derico-hero) .element-breadcrumbs,
-body:has(.aurora-blocks-view > .block:first-child.block-derico-hero) .element-byline,
+body:has(.aurora-blocks-view > .block:first-child.block-derico-hero) #portal-breadcrumbs,
 body:has(.aurora-blocks-view > .block:first-child.block-derico-hero) #section-byline {
   display: none;
 }

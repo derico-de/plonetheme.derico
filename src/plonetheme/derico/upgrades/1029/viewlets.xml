@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<object>
+  <hidden manager="plone.portalfooter" skinname="Plone Default">
+    <viewlet name="plone.footer" />
+    <viewlet name="plone.pageletlayout.copyright" remove="True" />
+    <viewlet name="plone.pageletlayout.colophon" remove="True" />
+    <viewlet name="plone.pageletlayout.siteactions" remove="True" />
+  </hidden>
+</object>

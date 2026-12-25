@@ -5,7 +5,7 @@
  * place of Clara's own sheet.
  *
  * Reads Clara's sources from the sibling checkout, where derico's development
- * and CI already keep it.
+ * and CI already keep it, or from CLARA_CHECKOUT, such as a Clara worktree.
  */
 import { writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -16,7 +16,8 @@ import { STATIC } from './theme-sheet.ts';
 
 export const CLARA_SHEET = 'clara.min.css';
 export const ENTRY = path.resolve(import.meta.dirname, '../clara-sheet/clara.scss');
-export const CLARA = path.resolve(import.meta.dirname, '../../../plonetheme.clara');
+export const CLARA =
+  process.env.CLARA_CHECKOUT ?? path.resolve(import.meta.dirname, '../../../plonetheme.clara');
 export const CLARA_SCSS = path.join(CLARA, 'theme/scss');
 
 export function buildClaraSheet() {

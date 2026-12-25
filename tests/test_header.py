@@ -10,6 +10,8 @@ import re
 import pytest
 from bs4 import BeautifulSoup
 from plone import api
+from plone.app.testing import setRoles
+from plone.app.testing import TEST_USER_ID
 from plone.testing.zope import Browser
 from zope.component import getMultiAdapter
 from zope.contentprovider.interfaces import IContentProvider
@@ -20,7 +22,7 @@ from plonetheme.derico.interfaces import IPlonethemeDericoLayer
 from . import clara_css as css_tools
 
 
-PROVIDER = "plone.pageletlayout.searchbox"
+PROVIDER = "plone.mainnavigation"
 
 HEADER_CSS = css_tools.STATIC / "header.css"
 RECORD = "plonetheme.clara.search_on_demand"
@@ -67,6 +69,29 @@ def test_the_page_header_is_on_demand(functional):
     assert "header.js" not in browser.contents
 
 
+class TestNavigation:
+    """Clara's mega menu, also next to the Aurora editor's own navigation viewlet."""
+
+    @pytest.fixture(autouse=True)
+    def _setup(self, integration):
+        self.portal = integration["portal"]
+        self.request = integration["request"]
+        setRoles(self.portal, TEST_USER_ID, ["Manager"])
+        section = api.content.create(self.portal, "Folder", id="services", title="Services")
+        api.content.create(section, "Folder", id="plone", title="Plone")
+
+    def test_a_section_opens_claras_panel(self):
+        alsoProvides(self.request, IPlonethemeDericoLayer)
+        view = self.portal.restrictedTraverse("@@plone")
+        provider = getMultiAdapter(
+            (self.portal, self.request, view), IContentProvider, name=PROVIDER
+        )
+        provider.update()
+        soup = BeautifulSoup(provider.render(), "html.parser")
+        assert len(soup.select("#portal-globalnav")) == 1
+        assert soup.select_one("#portal-globalnav > li.services > .megamenu-panel")
+
+
 class TestHeaderSheet:
     """The sheet's own claims — what test_override_minimality.py does not
     already hold every theme sheet to."""
@@ -79,18 +104,17 @@ class TestHeaderSheet:
         assert "!important" not in text
 
     def test_addresses_only_the_header(self):
-        """Every selector names a header element, the layout container (its
-        own knobs), the header landmark (the hairline pseudo item) or a
-        descendant of one — the sheet reaches nothing beyond the bar."""
+        """Every selector names a header element, the header landmark (its
+        knobs and the hairline pseudo item) or a descendant of one — the
+        sheet reaches nothing beyond the bar."""
         roots = (
-            ".plone-layout",
             "#portal-top",
             "#portal-logo",
-            ".element-anontools",
+            "#portal-anontools",
             ".element-globalnav",
             "#portal-globalnav",
             ".globalnav-toggle",
-            ".element-searchbox",
+            "#portal-searchbox",
             ".searchbox-toggle",
             ".element-language",
             ".shop-mini-cart",
@@ -103,7 +127,7 @@ class TestHeaderSheet:
     def test_the_cart_knob_is_zero_unless_the_viewlet_renders(self):
         text = css_tools.strip_comments(HEADER_CSS.read_text())
         assert re.search(r"--derico-header-cart:\s*0rem;", text)
-        assert ".plone-layout:has(#portal-top > .shop-mini-cart)" in text
+        assert "#portal-top:has(.shop-mini-cart)" in text
 
     def test_the_closed_form_stays_hidden(self):
         """Unlayered, any `display` here beats Clara's closed state; only the
@@ -153,7 +177,7 @@ class TestLivesearchPanel:
         assert "livesearch" not in css_tools.clara_bundle_path().read_text()
 
     def test_the_panel_hangs_from_the_searchbox(self):
-        bodies = self._bodies(".element-searchbox .livesearch-results")
+        bodies = self._bodies("#portal-searchbox .livesearch-results")
         assert bodies, "the sheet no longer dresses the results list"
         assert "position: absolute" in bodies[0], (
             "the panel must be positioned here; unpositioned it lands in the "
@@ -165,7 +189,7 @@ class TestLivesearchPanel:
         """`display: contents` on the box leaves nothing to hang from."""
         assert any(
             "position: static" in body
-            for body in self._bodies(".element-searchbox .livesearch-results")
+            for body in self._bodies("#portal-searchbox .livesearch-results")
         ), "the narrow header must place the panel as a row of its own"
 
     @pytest.mark.skipif(
@@ -184,9 +208,8 @@ class TestLivesearchPanel:
 class TestLanguageSwitch:
     """The design's `DE / EN`, on Clara's language element.
 
-    The element itself is Clara's (plonetheme.clara.languageselector) and
-    exists because plone.app.multilingual registers its selector for a viewlet
-    manager the pagelet layout never renders. What is derico's is where it
+    The element itself is Clara's (plonetheme.clara.languageselector). What is
+    derico's is where it
     stands in the bar and what it costs the row it stands in — and both are
     arithmetic, so both are pinned here.
     """
@@ -225,7 +248,7 @@ class TestLanguageSwitch:
         the switch stands in it. Stated as a sum of the three widths rather
         than as one measured number, so the lane and the margins that place
         the three elements cannot drift apart."""
-        lane = css_tools.declarations(HEADER_CSS.read_text(), [".plone-layout"])[
+        lane = css_tools.declarations(HEADER_CSS.read_text(), ["#portal-top"])[
             "--derico-header-lane-end"
         ]
         for knob in (
@@ -237,13 +260,13 @@ class TestLanguageSwitch:
             assert knob in lane, f"the end lane no longer counts {knob}"
 
     def test_the_lane_is_free_again_without_a_switch(self):
-        """A monolingual site renders no switch at all (the pagelet's
-        render() returns ""), and a lane reserved for an absent element would
+        """A monolingual site renders no switch at all (the viewlet
+        renders nothing), and a lane reserved for an absent element would
         move the login link for nothing."""
         text = css_tools.strip_comments(HEADER_CSS.read_text())
-        base = css_tools.declarations(HEADER_CSS.read_text(), [".plone-layout"])
+        base = css_tools.declarations(HEADER_CSS.read_text(), ["#portal-top"])
         assert base["--derico-header-lang"] == "0rem"
-        assert ".plone-layout:has(#portal-top > .element-language)" in text, (
+        assert "#portal-top:has(.element-language)" in text, (
             "nothing asks whether the switch is actually there"
         )
 
@@ -257,6 +280,6 @@ class TestLanguageSwitch:
             "the pill still clears a switch that is no longer on the narrow bar"
         )
         text = css_tools.strip_comments(HEADER_CSS.read_text())
-        assert ":is(.element-anontools, .element-language)" in text, (
+        assert ":is(#portal-anontools, .element-language)" in text, (
             "the folded switch is not hidden while the menu is closed"
         )

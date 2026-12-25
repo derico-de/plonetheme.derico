@@ -66,7 +66,7 @@ const measure = () => {
     cart: box('.shop-mini-cart-link'),
     search: box('.searchbox-toggle'),
     language: box('.element-language'),
-    login: box('.element-anontools a'),
+    login: box('#portal-anontools a'),
     menu: box('.globalnav-toggle'),
   };
   const links = [...document.querySelectorAll('#portal-globalnav > .nav-item > .nav-link')]

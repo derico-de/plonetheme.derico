@@ -1,4 +1,4 @@
-"""The footer rows and the lead image, hidden in their slots."""
+"""The stock footer and the lead image, hidden in their managers."""
 
 import pathlib
 import re
@@ -21,12 +21,8 @@ FOOTER = "plone.portalfooter"
 TITLE = "plone.abovecontenttitle"
 LEAD_IMAGE = "contentleadimage"
 
-#: The three rows, each with the class its element carries on the page.
-ROWS = {
-    "plone.pageletlayout.copyright": "element-copyright",
-    "plone.pageletlayout.colophon": "element-colophon",
-    "plone.pageletlayout.siteactions": "element-siteactions",
-}
+#: Plone's footer viewlet, with the class it carries under Clara.
+ROWS = {"plone.footer": "clara-footer"}
 
 
 def _profile(*parts):
@@ -91,7 +87,7 @@ class TestHiddenViewlets:
 
     def test_the_header_still_renders(self):
         header = self._render("plone.portalheader") + self._render("plone.mainnavigation")
-        for marker in ("element-logo", "element-globalnav", "element-searchbox"):
+        for marker in ("portal-logo", "element-globalnav", "portal-searchbox"):
             assert marker in header
 
     # ── the mirror ────────────────────────────────────────────────────────
