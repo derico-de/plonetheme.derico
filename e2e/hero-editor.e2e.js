@@ -91,10 +91,15 @@ async function openEditor(page, path) {
 
 /** The slash menu's item labels, with the menu left open. */
 async function slashMenuItems(page) {
-  await page.locator('[data-slate-editor] [data-slate-node="element"]').last().click();
+  // A click outside the text column selects the block instead of placing the caret.
+  const paragraph = page
+    .locator('[data-slate-editor] [data-block-type="p"] .block-inner-container')
+    .last();
+  await paragraph.click({ position: { x: 4, y: 4 } });
   await page.keyboard.type('/');
-  await page.waitForTimeout(1500);
-  return page.locator('[role="option"], [cmdk-item], [role="menuitem"]').allTextContents();
+  const items = page.getByRole('option');
+  await items.first().waitFor({ timeout: 10000 });
+  return items.allTextContents();
 }
 
 /**
@@ -231,7 +236,8 @@ function heroBleed(page) {
         ? Math.min(Math.round(rect.right), clip.right)
         : Math.round(rect.right),
       column: measure(surface, 'width:var(--layout-container-width)'),
-      viewport: window.innerWidth,
+      viewport: document.documentElement.clientWidth,
+      panel: document.querySelector('#sidebar')?.getBoundingClientRect().left,
       rail: measure(
         document.body,
         'width:var(--aurora-full-bleed-offset, 0px)',
@@ -294,7 +300,7 @@ function heroGeometry(page) {
     );
 
     await page
-      .locator('[role="option"], [cmdk-item], [role="menuitem"]')
+      .getByRole('option')
       .filter({ hasText: 'Derico Hero' })
       .first()
       .click();
@@ -474,21 +480,7 @@ function heroGeometry(page) {
     );
     check(reloaded && reloaded.images > 0, 'the reloaded canvas previews the picked image');
 
-    /* -- and it is FULL-BLEED there, not just on the page -------------- *
-     *
-     * `defaultBlockWidth: 'full'` only reaches the canvas as pixels through
-     * BliccaFullWidthClassPlugin, which stamps `has--block-width--full` on
-     * the block, and the breakout rule keyed off it (auroraeditor's
-     * wrapper/src/styles/index.css). Storing `blockWidth: "full"` — checked
-     * above — proves the data, not the width the author is looking at while
-     * they decide; a hero that stopped at the content column in the canvas
-     * would pass every other check in this file.
-     *
-     * Measured against the SAME page published, in the same window and
-     * logged in, so the toolbar rail both surfaces subtract is in the
-     * picture on both. Rendered pixels, not offsetWidth: the canvas is
-     * `zoom`ed to fit (canvas-fit.ts) and the bleed is divided by that scale
-     * precisely so it comes out at the window either way. */
+    // Both surfaces reserve the toolbar, but only the editor reserves the settings panel.
     const canvasHero = await heroBleed(page);
     const publishedPage = await admin.newPage();
     await publishedPage.goto(`${BASE}${fixture.emptyPage}`, {
@@ -504,18 +496,14 @@ function heroGeometry(page) {
     );
     if (canvasHero && publishedHero) {
       check(
-        near(canvasHero.left, publishedHero.left) &&
-          near(canvasHero.right, publishedHero.right),
-        'the canvas hero spans the same box as the published one ' +
-          `(${canvasHero.left}-${canvasHero.right} vs ` +
-          `${publishedHero.left}-${publishedHero.right})`,
+        near(publishedHero.left, publishedHero.rail) && near(publishedHero.right, publishedHero.viewport),
+        'the published hero spans the toolbar rail to the window edge ' +
+          `(${publishedHero.left}-${publishedHero.right} vs ${publishedHero.rail}-${publishedHero.viewport})`,
       );
       check(
-        near(canvasHero.right, canvasHero.viewport) &&
-          canvasHero.left <= canvasHero.rail + 1,
-        'the canvas hero bleeds from the toolbar rail to the window edge ' +
-          `(${canvasHero.left}-${canvasHero.right} in a ` +
-          `${canvasHero.viewport}px window with a ${canvasHero.rail}px rail)`,
+        near(canvasHero.left, canvasHero.rail) && near(canvasHero.right, canvasHero.panel),
+        'the canvas hero spans the toolbar rail to the settings panel ' +
+          `(${canvasHero.left}-${canvasHero.right} vs ${canvasHero.rail}-${canvasHero.panel})`,
       );
       /* The claim the breakout exists for: it is WIDER than the content
        * column the rest of the page keeps, by more than a rounding. */

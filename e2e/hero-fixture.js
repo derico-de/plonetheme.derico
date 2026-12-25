@@ -285,6 +285,26 @@ async function buildFixture(base) {
   };
 }
 
+async function buildPageHeader(base, folder) {
+  const site = new Site(base);
+  const id = 'page-header';
+  await site.json('POST', folder, {
+    '@type': PAGE_TYPE,
+    id,
+    title: LONG_HEADLINE,
+    description: COPY.lede,
+    ...pageBody([{
+      type: 'ploneBlock',
+      '@type': 'derico-page-header',
+      blockWidth: 'layout',
+      kicker: 'Leistungen',
+      children: [{ text: '' }],
+    }]),
+  });
+  await site.publish(`${folder}/${id}`);
+  return `${base}${folder}/${id}`;
+}
+
 /** Read a page's hero node back, as the server serialized it. */
 async function heroNodeOf(base, pagePath) {
   const site = new Site(base);
@@ -307,6 +327,7 @@ module.exports = {
   Site,
   USER,
   buildFixture,
+  buildPageHeader,
   ensureEditorUser,
   heroNodeOf,
   removeFixture,

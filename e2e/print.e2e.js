@@ -133,7 +133,9 @@ const style = (page, selector, property, pseudo = null) =>
     await page.goto(`${BASE}${fixture.heroPage}`, { waitUntil: 'networkidle' });
 
     await page.emulateMedia({ media: 'screen' });
-    check((await style(page, '#portal-logo', 'display')) !== 'none', 'on screen the logo is visible');
+    check(await page.locator('#portal-logo').isVisible(), 'on screen the logo is visible');
+    const chrome = ['#portal-logo', '.element-globalnav', '#portal-searchbox', '#portal-footer-wrapper'];
+    if (await page.locator('.element-footerblocks').count()) chrome.push('.element-footerblocks');
     check(
       (await style(page, '.derico-hero .action-row', 'display')) === 'flex',
       'on screen the hero shows its action row',
@@ -145,18 +147,9 @@ const style = (page, selector, property, pseudo = null) =>
     for (const width of [1440, 794]) {
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ media: 'print' });
-      /* Footer Blocks can replace the stock portal footer. The other
-       * chrome elements must exist so missing markup cannot mask a leak. */
-      for (const element of [
-        '#portal-logo',
-        '.element-globalnav',
-        '#portal-searchbox',
-        '#portal-footer-wrapper',
-        '.element-footerblocks',
-      ]) {
+      for (const element of chrome) {
         const display = await style(page, element, 'display');
-        const replacedFooter = element === '#portal-footer-wrapper' && display === null;
-        check(display === 'none' || replacedFooter, `in print at ${width}px ${element} is gone (${display})`);
+        check(display === 'none', `in print at ${width}px ${element} is gone (${display})`);
       }
     }
     check(
@@ -183,7 +176,7 @@ const style = (page, selector, property, pseudo = null) =>
       screenBand !== null && screenBand !== (await ground()),
       `on screen the dark slot paints its band (${screenBand})`,
     );
-    check((await style(page, '#portal-breadcrumbs', 'display')) !== 'none', 'on screen the breadcrumbs are visible');
+    check(await page.locator('#portal-breadcrumbs').isVisible(), 'on screen the breadcrumbs are visible');
 
     await page.emulateMedia({ media: 'print' });
     check(

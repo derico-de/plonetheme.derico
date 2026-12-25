@@ -75,9 +75,20 @@
 /* ── the 56rem switch ────────────────────────────────────────────────────── */
 
 @container (min-width: 56rem) {
+  /* Keep the design's 6:5 split unless the longest word needs its own row. */
   .derico-page-header .page-header__grid {
-    grid-template-columns: minmax(min-content, 0.9fr) minmax(16rem, 0.75fr);
+    display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
+  }
+  .derico-page-header .page-header__grid > div {
+    flex: 6 1 0;
+    min-width: auto;
+    max-width: 100%;
+  }
+  .derico-page-header .page-header__grid > .lede {
+    flex: 5 1 0;
+    min-width: 16rem;
   }
 }
 

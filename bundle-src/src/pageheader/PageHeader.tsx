@@ -2,7 +2,7 @@
  * The Derico Page Header, as one tree rendered by both `edit` and `view` —
  * the mockup's `.page-hero` (site.css:652, 665–668, 1450): a kicker over the
  * title on the left, the description as the lede at the far right, the two
- * bottom-aligned once the header is 56rem wide, stacked below that.
+ * bottom-aligned from 56rem when both fit, stacked otherwise.
  *
  * `.derico-page-header`, never Aurora's `.block-derico-page-header` wrapper
  * stamp: the wrapper is a different box on each surface,
