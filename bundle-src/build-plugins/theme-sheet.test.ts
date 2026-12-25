@@ -28,7 +28,8 @@ describe('the theme sheet', async () => {
   });
 
   it("keeps every container query of the header's layout container", () => {
-    const query = /@container derico-page /g;
+    const query = /@container derico-header /g;
+    expect(count(built.css, query)).toBeGreaterThan(0);
     expect(count(built.css, query)).toBe(count(read('header.css'), query));
   });
 });

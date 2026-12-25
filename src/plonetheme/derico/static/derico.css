@@ -196,6 +196,7 @@ body:has(.aurora-blocks-view > .block:first-child.block-derico-hero) #section-by
 
 .block-derico-hero {
   --aurora-space-bleed: 0px;
+  --aurora-addon-gutter: 0px;
 }
 
 .block-h2[data-style-theme]:not(.is-background-continuation) {

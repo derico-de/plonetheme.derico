@@ -44,9 +44,12 @@
   font-style: italic;
 }
 
-/* Blicca's title size token, so this h1 measures like the tree's title. */
+/* Blicca's title size token, so this h1 measures like the tree's title.
+ * 15ch wide, or as wide as its longest word where the column has the room. */
 .derico-page-header h1 {
-  max-width: 15ch;
+  width: min-content;
+  min-width: min(15ch, 100%);
+  max-width: 100%;
   margin: 0;
   font-family: var(--derico-font-display);
   font-size: var(--aurora-title-size);
@@ -71,7 +74,7 @@
 
 @container (min-width: 56rem) {
   .derico-page-header .page-header__grid {
-    grid-template-columns: minmax(0, 0.9fr) minmax(22rem, 0.75fr);
+    grid-template-columns: minmax(min-content, 0.9fr) minmax(16rem, 0.75fr);
     justify-content: space-between;
   }
 }
