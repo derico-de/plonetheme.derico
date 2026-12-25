@@ -133,7 +133,7 @@ const style = (page, selector, property, pseudo = null) =>
     await page.goto(`${BASE}${fixture.heroPage}`, { waitUntil: 'networkidle' });
 
     await page.emulateMedia({ media: 'screen' });
-    check((await style(page, '.element-logo', 'display')) !== 'none', 'on screen the logo is visible');
+    check((await style(page, '#portal-logo', 'display')) !== 'none', 'on screen the logo is visible');
     check(
       (await style(page, '.derico-hero .action-row', 'display')) === 'flex',
       'on screen the hero shows its action row',
@@ -148,14 +148,14 @@ const style = (page, selector, property, pseudo = null) =>
       /* Footer Blocks can replace the stock portal footer. The other
        * chrome elements must exist so missing markup cannot mask a leak. */
       for (const element of [
-        '.element-logo',
+        '#portal-logo',
         '.element-globalnav',
-        '.element-searchbox',
-        '.element-portalfooter',
+        '#portal-searchbox',
+        '#portal-footer-wrapper',
         '.element-footerblocks',
       ]) {
         const display = await style(page, element, 'display');
-        const replacedFooter = element === '.element-portalfooter' && display === null;
+        const replacedFooter = element === '#portal-footer-wrapper' && display === null;
         check(display === 'none' || replacedFooter, `in print at ${width}px ${element} is gone (${display})`);
       }
     }
@@ -183,11 +183,11 @@ const style = (page, selector, property, pseudo = null) =>
       screenBand !== null && screenBand !== (await ground()),
       `on screen the dark slot paints its band (${screenBand})`,
     );
-    check((await style(page, '.element-breadcrumbs', 'display')) !== 'none', 'on screen the breadcrumbs are visible');
+    check((await style(page, '#portal-breadcrumbs', 'display')) !== 'none', 'on screen the breadcrumbs are visible');
 
     await page.emulateMedia({ media: 'print' });
     check(
-      (await style(page, '.element-breadcrumbs', 'display')) === 'none',
+      (await style(page, '#portal-breadcrumbs', 'display')) === 'none',
       'in print the breadcrumbs are gone',
     );
     const m = await page.evaluate(() => {

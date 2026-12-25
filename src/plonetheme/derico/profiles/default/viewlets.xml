@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <object>
-  <!-- The design's authored footer band replaces these rows. The uninstall
-       profile un-hides them. -->
+  <!-- The design's authored footer band replaces the footer portlets. The
+       uninstall profile un-hides them. -->
   <hidden manager="plone.portalfooter" skinname="Plone Default">
-    <viewlet name="plone.pageletlayout.copyright" />
-    <viewlet name="plone.pageletlayout.colophon" />
-    <viewlet name="plone.pageletlayout.siteactions" />
+    <viewlet name="plone.footer" />
   </hidden>
 
   <!-- The lead image is the teaser/social-card picture, not page content.

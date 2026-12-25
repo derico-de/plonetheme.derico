@@ -57,19 +57,12 @@ jobs:
           ref: main
           path: plonetheme.clara
 
-      - name: Check out plone.pageletlayout
+      - name: Check out plone.weaver
         uses: actions/checkout@v4
         with:
-          repository: MrTango/plone.pageletlayout
+          repository: collective/plone.weaver
           ref: main
-          path: plone.pageletlayout
-
-      - name: Check out plone.app.viewletmanager
-        uses: actions/checkout@v4
-        with:
-          repository: plone/plone.app.viewletmanager
-          ref: additional-viewlets
-          path: plone.app.viewletmanager
+          path: plone.weaver
 
       - name: Check out collective.fragmentsblock
         uses: actions/checkout@v4

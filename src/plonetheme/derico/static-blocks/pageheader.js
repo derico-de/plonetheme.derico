@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
-import { jsx, jsxs } from "react/jsx-runtime";
+import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import config from "@plone/registry";
 import { atom } from "jotai";
 import { useFieldFocusedAtom } from "@plone/helpers";
@@ -31,7 +31,7 @@ function InlineField({ value, onChange, label, line = false }) {
 		element.style.height = "auto";
 		element.style.height = `${element.scrollHeight}px`;
 	}, [value]);
-	return /* @__PURE__ */ jsx("textarea", {
+	const control = /* @__PURE__ */ jsx("textarea", {
 		ref,
 		className: "page-header__input",
 		rows: 1,
@@ -53,6 +53,12 @@ function InlineField({ value, onChange, label, line = false }) {
 		onCut: stop,
 		onDrop: stop
 	});
+	if (!line) return control;
+	return /* @__PURE__ */ jsxs(Fragment, { children: [control, /* @__PURE__ */ jsx("span", {
+		className: "page-header__measure",
+		"aria-hidden": "true",
+		children: value
+	})] });
 }
 //#endregion
 //#region src/pageheader/PageHeader.tsx

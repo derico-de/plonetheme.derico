@@ -87,9 +87,8 @@ class TestTheStylesheet(InstallTestCase):
         """Hand-written, so nothing but this test enforces it.
 
         Unwrapped rules die against Aurora's scoped Tailwind preflight in the
-        editing canvas — the failure the block pipeline's scope-wrap plugin
-        exists to prevent, prevented here by hand. Same three roots, same
-        donut limit (contract §6.1).
+        editing canvas — the failure the `@scope` of the block sheets
+        prevents too. Same three roots, same donut limit (contract §6.1).
         """
         sheet = (STATIC_DIR / "snippets.css").read_text()
         assert "@scope (.aurora-editor, .aurora-editor-portal, .aurora-blocks-view)" in sheet

@@ -1,5 +1,7 @@
-/* The Derico Page Header. Packaging wraps this file in `@scope (...) to
- * (.aurora-pattern-island)`; selectors descend from `.derico-page-header`. */
+/* The Derico Page Header. Selectors descend from `.derico-page-header`. */
+
+@scope (.aurora-editor, .aurora-editor-portal, .aurora-blocks-view)
+    to (.aurora-pattern-island) {
 
 .derico-page-header {
   /* The Plate editable's `pre-wrap` inherits in here; the controls are
@@ -44,9 +46,12 @@
   font-style: italic;
 }
 
-/* Blicca's title size token, so this h1 measures like the tree's title. */
+/* Blicca's title size token, so this h1 measures like the tree's title.
+ * 15ch wide, or as wide as its longest word where the column has the room. */
 .derico-page-header h1 {
-  max-width: 15ch;
+  width: min-content;
+  min-width: min(15ch, 100%);
+  max-width: 100%;
   margin: 0;
   font-family: var(--derico-font-display);
   font-size: var(--aurora-title-size);
@@ -71,7 +76,7 @@
 
 @container (min-width: 56rem) {
   .derico-page-header .page-header__grid {
-    grid-template-columns: minmax(0, 0.9fr) minmax(22rem, 0.75fr);
+    grid-template-columns: minmax(min-content, 0.9fr) minmax(16rem, 0.75fr);
     justify-content: space-between;
   }
 }
@@ -100,6 +105,12 @@
   resize: none;
   field-sizing: content;
 }
+.derico-page-header .page-header__measure {
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
 .derico-page-header .page-header__input::placeholder {
   color: GrayText;
   font-style: italic;
@@ -108,4 +119,6 @@
 .derico-page-header .page-header__input:focus-visible {
   outline: 2px solid var(--derico-brand);
   outline-offset: 0.25rem;
+}
+
 }

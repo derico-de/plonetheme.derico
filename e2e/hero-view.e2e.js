@@ -120,6 +120,13 @@ const near = (a, b, tolerance = 1) =>
         near(plone.parts.hero.width, width) && near(plone.parts.hero.left, 0),
         `the hero is full-bleed: ${plone.parts.hero.width} wide at ${plone.parts.hero.left}`,
       );
+      const frame = await page.evaluate(() => {
+        const { paddingTop, paddingBottom } = getComputedStyle(
+          document.querySelector('.block-derico-hero'),
+        );
+        return [paddingTop, paddingBottom].join(' ');
+      });
+      check(frame === '0px 0px', `no strip above or below the hero (${frame})`);
       check(
         plone.parts.hero.scrollWidth === plone.parts.hero.clientWidth,
         `the hero does not overflow itself (${plone.parts.hero.scrollWidth}/${plone.parts.hero.clientWidth})`,

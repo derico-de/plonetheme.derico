@@ -1,0 +1,32 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+    i18n_domain="plonetheme.derico">
+
+  <genericsetup:registerProfile
+      name="1029"
+      title="plonetheme.derico: upgrade to 1029"
+      directory="1029"
+      provides="Products.GenericSetup.interfaces.EXTENSION"
+      />
+
+  <genericsetup:upgradeSteps
+      source="1028"
+      destination="1029"
+      profile="plonetheme.derico:default">
+
+    <genericsetup:upgradeStep
+        title="Move to the stock templates with Clara"
+        description="Run Clara&#39;s pending upgrades, which uninstall plone.pageletlayout."
+        handler=".v1029.upgrade"
+        />
+
+    <genericsetup:upgradeDepends
+        title="Hide the stock footer"
+        import_profile="plonetheme.derico.upgrades:1029"
+        import_steps="viewlets"
+        />
+
+  </genericsetup:upgradeSteps>
+
+</configure>

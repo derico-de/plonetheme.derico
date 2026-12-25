@@ -24,14 +24,9 @@ keywords = ["Plone", "CMS"]
 
 dependencies = [
     "Plone>=6.2",
-    # The base theme. It pulls in plone.pageletlayout (the rendering machinery
-    # and markup contract) and ships the one compiled stylesheet; derico only
-    # re-points its tokens.
+    # The base theme. It patches the stock templates through plone.weaver and
+    # ships the one compiled stylesheet; derico only re-points its tokens.
     "plonetheme.clara",
-    # Named directly, and not left to arrive through Clara, because derico
-    # imports it: the theme's browser layer extends IPlonePageletlayoutLayer
-    # (interfaces.py).
-    "plone.pageletlayout",
     # The brand blocks' host and the rendering API `browser/hero.py` imports.
     # The floor is where `image_source` / `path_of` arrived, and where the
     # editor checks block add-ons by the names their bundles import instead
@@ -154,12 +149,11 @@ preview = true
 constraint-dependencies = ["Products.CMFPlone==6.2.1"]
 
 # Both are checked out beside this package in the playground. Clara declares
-# plone.pageletlayout as its own path source, but uv only honours the sources
+# plone.weaver as its own path source, but uv only honours the sources
 # table of the project being resolved, so the transitive one is repeated here.
 [tool.uv.sources]
 "plonetheme.clara" = { path = "../plonetheme.clara", editable = true }
-"plone.pageletlayout" = { path = "../plone.pageletlayout", editable = true }
-"plone.app.viewletmanager" = { path = "../plone.app.viewletmanager", editable = true }
+"plone.weaver" = { path = "../plone.weaver", editable = true }
 # Not on PyPI: the derico.de project's checkout, linked into the workspace.
 # collective.fragmentsblock and derico.blicca.promoblock are released, so they
 # have no entry: uv.lock pins the release.

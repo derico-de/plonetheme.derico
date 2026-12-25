@@ -1,6 +1,11 @@
-/* The Derico Hero. Packaging wraps this file in `@scope (...) to
- * (.aurora-pattern-island)`. Selectors descend from `.derico-hero`, never the
+/* The Derico Hero. Selectors descend from `.derico-hero`, never the
  * `.block-derico-hero` wrapper: in the canvas that is only the column box. */
+
+@keyframes derico-hero-settle { from { transform: translateY(0.75rem); } }
+@keyframes derico-hero-grow-ring { from { transform: scale(0.94); } }
+
+@scope (.aurora-editor, .aurora-editor-portal, .aurora-blocks-view)
+    to (.aurora-pattern-island) {
 
 /* ── the block ───────────────────────────────────────────────────────────── */
 
@@ -334,10 +339,6 @@
   :scope.aurora-blocks-view .derico-hero .rings-disc circle:nth-child(7) { animation-delay: 270ms; }
 }
 
-/* `scope-wrap.ts` hoists `@keyframes` out of the wrap: names are page-global. */
-@keyframes derico-hero-settle { from { transform: translateY(0.75rem); } }
-@keyframes derico-hero-grow-ring { from { transform: scale(0.94); } }
-
 /* ── the editor's own chrome ─────────────────────────────────────────────── */
 
 /* Outside `.derico-hero` on purpose: the sidebar is a portal into `#sidebar`
@@ -410,3 +411,5 @@
   font-weight: 700;
 }
 .derico-hero-widget__ring.is-now > span { color: var(--derico-brand-text); }
+
+}

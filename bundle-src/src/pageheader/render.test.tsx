@@ -84,6 +84,16 @@ describe('the canvas', () => {
     expect(root(container).querySelectorAll('textarea')).toHaveLength(3);
   });
 
+  test('sizes the title by a copy of its text, which nobody sees or hears', () => {
+    const { container } = render(<PageHeaderEdit data={{}} />);
+    const copies = root(container).querySelectorAll('.page-header__measure');
+    expect(copies).toHaveLength(1);
+    const title = root(container).querySelector('h1 > textarea') as HTMLTextAreaElement;
+    expect(copies[0].parentElement).toBe(title.parentElement);
+    expect(copies[0].textContent).toBe(title.value);
+    expect(copies[0].getAttribute('aria-hidden')).toBe('true');
+  });
+
   test('writes the kicker through onChangeBlock, untrimmed, keeping the node’s other keys', () => {
     const onChangeBlock = vi.fn();
     const { container } = render(

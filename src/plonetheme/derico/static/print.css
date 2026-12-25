@@ -3,17 +3,17 @@
 
 @media print {
   /* Chrome */
-  .element-logo,
-  .element-breadcrumbs,
-  .element-portalfooter,
+  #portal-logo,
+  #portal-breadcrumbs,
+  #portal-footer-wrapper,
   .element-footerblocks {
     display: none;
   }
 
   /* header.css gives these `display: contents` below 64rem, beating Clara's
-     layered print rule; paper is narrower than 64rem. One class deeper wins. */
-  .plone-layout .element-globalnav,
-  .plone-layout .element-searchbox {
+     layered print rule; paper is narrower than 64rem. One id deeper wins. */
+  #portal-top .element-globalnav,
+  #portal-top #portal-searchbox {
     display: none;
   }
 

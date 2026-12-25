@@ -251,9 +251,12 @@ def _frame(selector_fragment):
     pytest.fail(f"no frame rule matches {selector_fragment!r}")
 
 
-def test_the_hero_wrapper_carries_no_bleed_frame():
-    """Nothing between the photograph and the band beneath it (mockup)."""
-    assert _frame(".block-derico-hero") == {"--aurora-space-bleed": "0px"}
+def test_the_hero_wrapper_carries_no_frame_and_no_gutter():
+    """The photograph meets the window's edges and the band beneath it (mockup)."""
+    assert _frame(".block-derico-hero") == {
+        "--aurora-space-bleed": "0px",
+        "--aurora-addon-gutter": "0px",
+    }
 
 
 def test_a_heading_that_opens_a_band_is_the_section_step():

@@ -1,16 +1,20 @@
-/* The header on Clara's hooks: logo, navigation and utilities on one row.
+/* The header on Plone's and Clara's hooks: logo, navigation and utilities on one row.
  *
  * Unlayered, so it beats Clara's `@layer components` without out-specifying.
- * Switches at 64rem of the LAYOUT (a query container), Clara's desktop
+ * Switches at 64rem of the HEADER (a query container), Clara's desktop
  * boundary; below it the compact header with the accordion menu.
  */
 
 /* Knobs */
-.plone-layout {
+#portal-top {
   /* A container, not a media query: the expanded toolbar rail makes the
      layout 220px narrower than the viewport. */
-  container-name: derico-page;
+  container-name: derico-header;
   container-type: inline-size;
+  /* Keeps the mega panel and the search results above the page content, also
+     where a container is a stacking context. */
+  position: relative;
+  z-index: var(--plone-z-dropdown);
   --derico-header-bar: 5.25rem;
   --derico-header-edge: max(0.5rem, calc((100% - 90rem) / 2));
   /* The end lane is summed from the utilities it has to keep clear. */
@@ -32,18 +36,18 @@
   padding-block-start: 0;
 }
 /* 4.5rem fits "DE / EN"; re-measure if a third language is added. */
-.plone-layout:has(#portal-top > .element-language) {
+#portal-top:has(.element-language) {
   --derico-header-lang: calc(4.5rem + var(--plone-space-xs));
 }
 
-/* The mini-cart is a stock viewlet in `plone.portalheader`: a direct child of
-   the header, beside the search toggle. */
-.plone-layout:has(#portal-top > .shop-mini-cart) {
+/* The mini-cart is a stock viewlet in `plone.portalheader`, beside the logo
+   and the login link. */
+#portal-top:has(.shop-mini-cart) {
   --derico-header-cart: calc(var(--derico-header-toggle) + var(--plone-space-xs));
 }
 
 /* Bar hairline: a pseudo grid item on row 1, since later rows open beneath it. */
-#portal-top:has(> .element-logo)::before {
+#portal-top:has(#portal-logo)::before {
   content: "";
   grid-row: 1;
   grid-column: full-start / full-end;
@@ -78,19 +82,19 @@
 }
 
 /* Login link */
-.element-anontools {
+#portal-anontools {
   grid-row: 1;
   align-self: center;
   justify-self: end;
   margin-inline-end: calc(var(--derico-header-toggle) + var(--plone-space-xs));
   font-size: var(--derico-text-label);
 }
-.element-anontools a {
+#portal-anontools a {
   color: var(--derico-ink-soft);
   text-decoration: none;
 }
-.element-anontools a:hover,
-.element-anontools a:focus-visible {
+#portal-anontools a:hover,
+#portal-anontools a:focus-visible {
   color: var(--derico-brand-text);
   text-decoration: underline;
 }
@@ -169,7 +173,7 @@
 
 /* Search: Clara's on-demand toggle (`.searchbox-on-demand`) opens and closes
  * it; this places and dresses it. */
-.element-searchbox {
+#portal-searchbox {
   grid-row: 1;
   align-self: center;
   justify-self: end;
@@ -188,12 +192,12 @@
   cursor: pointer;
 }
 .searchbox-toggle:hover { color: var(--derico-brand-text); }
-.element-searchbox > .opener:checked ~ .searchbox-toggle { color: var(--derico-brand-text); }
+#portal-searchbox > .opener:checked ~ .searchbox-toggle { color: var(--derico-brand-text); }
 
 /* Undoes Clara's placement, which the wide layout below replaces. `display`
    only when open, so Clara's closed state still hides the form. */
-.element-searchbox > .opener:checked ~ form { display: block; }
-.element-searchbox form {
+#portal-searchbox > .opener:checked ~ form { display: block; }
+#portal-searchbox form {
   position: relative;
   z-index: auto;
   inset: auto;
@@ -202,7 +206,7 @@
   margin-block-start: 0;
   translate: none;
 }
-.element-searchbox .searchField {
+#portal-searchbox .searchField {
   inline-size: 100%;
   max-inline-size: none;
   min-block-size: var(--derico-header-toggle);
@@ -213,15 +217,15 @@
   background: var(--derico-ground);
   box-shadow: none;
 }
-.element-searchbox .searchField::placeholder {
+#portal-searchbox .searchField::placeholder {
   color: var(--derico-ink-soft);
   opacity: 1;
 }
-.element-searchbox .searchField:focus {
+#portal-searchbox .searchField:focus {
   border-color: var(--derico-brand-deep);
   box-shadow: none;
 }
-.element-searchbox .searchButton {
+#portal-searchbox .searchButton {
   position: absolute;
   inset-inline-end: 0;
   inset-block-start: 0;
@@ -236,14 +240,14 @@
   background: transparent;
   cursor: pointer;
 }
-.element-searchbox .searchButton:hover,
-.element-searchbox .searchButton:focus-visible {
+#portal-searchbox .searchButton:hover,
+#portal-searchbox .searchButton:focus-visible {
   color: var(--derico-copper-text);
   background: transparent;
 }
 /* pat-livesearch ships no styles under Clara, so the panel is positioned
    here or it pushes the page down. */
-.element-searchbox .livesearch-results {
+#portal-searchbox .livesearch-results {
   position: absolute;
   z-index: var(--plone-z-dropdown);
   inset-inline: 0;
@@ -258,18 +262,18 @@
   box-shadow: none;
   color: var(--derico-ink);
 }
-.element-searchbox .livesearch-results li { padding: var(--plone-space-2xs) var(--plone-space-s); }
+#portal-searchbox .livesearch-results li { padding: var(--plone-space-2xs) var(--plone-space-s); }
 /* `.active` carries a light Bootstrap colour; restate the ink. */
-.element-searchbox .livesearch-results li:hover,
-.element-searchbox .livesearch-results li.active {
+#portal-searchbox .livesearch-results li:hover,
+#portal-searchbox .livesearch-results li.active {
   color: var(--derico-ink);
   background: var(--derico-surface);
 }
 /* The thumbnail's width/height attributes stretch the row; crop to a square. */
-.element-searchbox .livesearch-results .row { align-items: center; }
+#portal-searchbox .livesearch-results .row { align-items: center; }
 /* Bootstrap's `.row > * { width: 100% }` would wrap the column otherwise. */
-.element-searchbox .livesearch-results .col.img { flex: 0 0 auto; inline-size: auto; }
-.element-searchbox .livesearch-results .col.img img {
+#portal-searchbox .livesearch-results .col.img { flex: 0 0 auto; inline-size: auto; }
+#portal-searchbox .livesearch-results .col.img img {
   inline-size: 3rem;
   block-size: 3rem;
   object-fit: cover;
@@ -278,9 +282,9 @@
 
 /* Narrow: `display: contents` lets the children land on separate rows;
  * negative `order` keeps the header rows ahead of the page content. */
-@container derico-page (max-width: 63.9375rem) {
+@container derico-header (max-width: 63.9375rem) {
   .element-globalnav,
-  .element-searchbox { display: contents; }
+  #portal-searchbox { display: contents; }
 
   /* Clara's accordion stops at 48rem; carry it up to 64rem. */
   .element-globalnav > .opener {
@@ -345,14 +349,14 @@
     align-self: center;
     justify-self: end;
   }
-  .element-searchbox form {
+  #portal-searchbox form {
     order: -3;
     grid-row: auto;
     grid-column: content-start / content-end;
     padding-block: 0 var(--plone-space-s);
   }
   /* No positioned ancestor under `display: contents`: flow as a row instead. */
-  .element-searchbox .livesearch-results {
+  #portal-searchbox .livesearch-results {
     position: static;
     order: -3;
     grid-row: auto;
@@ -396,7 +400,7 @@
     grid-column: auto;
   }
   #portal-globalnav > .nav-item > .megamenu-backdrop { display: none; }
-  .element-anontools {
+  #portal-anontools {
     order: -1;
     grid-row: auto;
     justify-self: stretch;
@@ -414,19 +418,19 @@
     padding-block: var(--plone-space-2xs) var(--plone-space-s);
     border-block-start: var(--plone-border);
   }
-  .element-anontools a,
+  #portal-anontools a,
   .element-language a {
     display: inline-flex;
     min-block-size: 2.75rem;
     align-items: center;
   }
-  .plone-layout:has(.element-globalnav > .opener:not(:checked)) :is(.element-anontools, .element-language) {
+  #portal-top:has(.element-globalnav > .opener:not(:checked)) :is(#portal-anontools, .element-language) {
     display: none;
   }
 }
 
 /* Hide the menu word visually; it stays the checkbox's accessible label. */
-@container derico-page (max-width: 29.99rem) {
+@container derico-header (max-width: 29.99rem) {
   .globalnav-toggle {
     inline-size: var(--derico-header-toggle);
     padding: 0;
@@ -437,26 +441,26 @@
 }
 
 /* Wide: one row */
-@container derico-page (min-width: 64rem) {
+@container derico-header (min-width: 64rem) {
   /* A container query cannot style the container itself. */
   #portal-logo,
   .element-globalnav { --derico-header-bar: 6rem; }
 
   #portal-logo,
-  .element-anontools,
+  #portal-anontools,
   .element-language,
   .shop-mini-cart,
-  .element-searchbox {
+  #portal-searchbox {
     grid-column: full-start / full-end;
     position: relative;
     z-index: 1;
   }
   /* A stacking context here would trap the results under the mega panel scrim. */
-  .element-searchbox { z-index: auto; }
+  #portal-searchbox { z-index: auto; }
   #portal-logo { margin-inline-start: var(--derico-header-edge); }
   #portal-logo img { inline-size: 8.5rem; }
   /* Each end-lane offset sums everything to its right. */
-  .element-searchbox { margin-inline-end: var(--derico-header-edge); }
+  #portal-searchbox { margin-inline-end: var(--derico-header-edge); }
   .shop-mini-cart {
     margin-inline-end:
       calc(var(--derico-header-edge) + var(--derico-header-toggle) + var(--plone-space-xs));
@@ -469,7 +473,7 @@
       );
     translate: 0 0.375rem;
   }
-  .element-anontools {
+  #portal-anontools {
     margin-inline-end:
       calc(
         var(--derico-header-edge) + var(--derico-header-toggle)
@@ -494,7 +498,7 @@
     align-items: center;
     gap: 0.5rem;
   }
-  /* `cqi`, not `vw`: the padding must scale with the layout, not the viewport. */
+  /* `cqi`, not `vw`: the padding must scale with the header, not the viewport. */
   #portal-globalnav > .nav-item > .nav-link {
     min-block-size: 3.5rem;
     padding: 0.75rem clamp(0.35rem, 0.7cqi, 0.7rem) 0.35rem;
@@ -511,7 +515,7 @@
     height: 0.42rem;
   }
 
-  .element-searchbox form {
+  #portal-searchbox form {
     position: absolute;
     z-index: 1;
     inset-inline-end: 100%;
@@ -521,9 +525,9 @@
     translate: 0 -50%;
     background: var(--derico-ground);
   }
-  .element-searchbox .searchButton { inset-inline-end: var(--plone-space-2xs); }
+  #portal-searchbox .searchButton { inset-inline-end: var(--plone-space-2xs); }
   /* The box is just the magnifier here; match the slid-out field instead. */
-  .element-searchbox .livesearch-results {
+  #portal-searchbox .livesearch-results {
     inset-inline: auto 100%;
     inline-size: min(22rem, 36cqi);
     inset-block-start: calc(50% + var(--derico-header-toggle) / 2 + 0.25rem);
@@ -532,7 +536,7 @@
 
 /* 64–75rem: the nav labels do not fit the wide row, so tighten the padding
  * and, below 70rem, step the labels down to 17px and the logo to 7rem. */
-@container derico-page (min-width: 64rem) and (max-width: 74.9375rem) {
+@container derico-header (min-width: 64rem) and (max-width: 74.9375rem) {
   #portal-globalnav { gap: 0.25rem; }
   #portal-globalnav > .nav-item > .nav-link { padding-inline: 0.25rem; }
   #portal-globalnav > .nav-item.has_subtree > .nav-link {
@@ -540,7 +544,7 @@
   }
 }
 
-@container derico-page (min-width: 64rem) and (max-width: 69.9375rem) {
+@container derico-header (min-width: 64rem) and (max-width: 69.9375rem) {
   .element-globalnav { --derico-header-lane-start: 7.5rem; }
   #portal-logo img { inline-size: 7rem; }
   #portal-globalnav > .nav-item > .nav-link { font-size: 1.0625rem; }
@@ -549,7 +553,7 @@
 /* Motion: entrances only; exits are instant. */
 @media (prefers-reduced-motion: no-preference) {
   .searchbox-toggle,
-  .element-anontools a,
+  #portal-anontools a,
   .element-language a,
   .globalnav-toggle {
     transition: color var(--plone-duration-fast) linear;
@@ -565,11 +569,11 @@
       transform var(--plone-duration-standard) var(--plone-ease-out-quint),
       box-shadow var(--plone-duration-fast) linear;
   }
-  .element-searchbox > .opener:checked ~ form {
+  #portal-searchbox > .opener:checked ~ form {
     animation: derico-search-in var(--plone-duration-standard) var(--plone-ease-out-quint);
   }
-  @container derico-page (max-width: 48rem) {
-    .element-searchbox > .opener:checked ~ form {
+  @container derico-header (max-width: 48rem) {
+    #portal-searchbox > .opener:checked ~ form {
       animation: derico-search-in-narrow var(--plone-duration-standard) var(--plone-ease-out-quint);
     }
   }
@@ -583,5 +587,5 @@
 }
 
 @media print {
-  #portal-top:has(> .element-logo)::before { display: none; }
+  #portal-top:has(#portal-logo)::before { display: none; }
 }

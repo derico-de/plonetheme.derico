@@ -121,6 +121,10 @@ async function compareWithClaraOwnSheet(page) {
 async function checkPage(page, url, name) {
   await page.goto(url, { waitUntil: 'networkidle' });
   await page.waitForTimeout(1000);
+  // A running animation has another value at each of the two records.
+  await page.addStyleTag({
+    content: '*, ::before, ::after { animation-play-state: paused !important; }',
+  });
   const result = await compareWithClaraOwnSheet(page);
   if (result.error) {
     check(false, `${name}: ${result.error}`);

@@ -37,15 +37,13 @@ THEME_SHEETS = css_tools.theme_stylesheets()
 needs_block_sheets = css_tools.needs_block_sheets
 
 #: The one non-token rule `derico.css` is allowed to carry: the page chrome
-#: above a brand block. It styles the page AROUND a block,
-#: which the block's own sheet cannot reach — `scope-wrap.ts` rewrites `body`
-#: to `:where(:scope)`. Matched structurally rather than as a literal string,
-#: so reformatting the sheet does not break the guard while any OTHER
-#: component rule still does.
+#: above a brand block. It styles the page AROUND a block, which the block's
+#: own sheet cannot reach from inside its `@scope`. Matched structurally
+#: rather than as a literal string, so reformatting the sheet does not break
+#: the guard while any OTHER component rule still does.
 CHROME_PREFIX = "body:has(.aurora-blocks-view > .block:first-child.block-derico-hero)"
 CHROME_TARGETS = {
-    ".element-breadcrumbs",
-    ".element-byline",
+    "#portal-breadcrumbs",
     "#section-byline",
 }
 
@@ -69,7 +67,10 @@ _WRAPPER_STAMP = (
     r"|:not\(\.is-background-(?:continuation|continued)\)"
     r")"
 )
-FRAME_SELECTOR = re.compile(rf"^(?:\.block-[\w-]+{_WRAPPER_STAMP}*|\.block{_WRAPPER_STAMP}+)$")
+#: A type class may repeat, for the weight to outrank a rule of Blicca's.
+FRAME_SELECTOR = re.compile(
+    rf"^(?:(?:\.block)?(\.block-[\w-]+)\1*{_WRAPPER_STAMP}*|\.block{_WRAPPER_STAMP}+)$"
+)
 
 #: Tokens `derico.css` publishes FOR the brand-block sheets rather than using
 #: itself: Clara's private type tokens, re-exported under a `--derico-*` name
