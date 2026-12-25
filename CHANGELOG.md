@@ -2,10 +2,10 @@
 
 ## 1.0.0a1 (unreleased)
 
-- Follow Clara from `plone.pageletlayout` to Plone's stock templates. The header is its own query container, `derico-header`, and the profile hides the stock footer viewlet. Upgrade step 1029 runs Clara's upgrade 1010 first.
+- Follow Clara from `plone.pageletlayout` to Plone's stock templates. The header is its own query container, `derico-header`, and the profile hides the stock footer viewlet. Upgrade step 1029 runs Clara's upgrades first. Keep `plone.pageletlayout` available until both themes have finished upgrading.
 - Run the hero to the window's edges again: it opts out of the side gutter Blicca now gives full-width add-on blocks, and of the strip above and below it on phones.
 - The block sheets write their `@scope` by hand, and the copy of the editor's `scope-wrap` build plugin is gone. The styles stay the same.
-- A long word no longer breaks inside the page title when the row has room for it: the title's column grows to its longest word.
+- Keep long words in the Page Header title together when they fit. Move the description below the title if the two columns would overflow.
 - Rename copper's entry in Blicca's `block_style_fields` record from `backgroundColor` to `theme`, and select on `data-style-theme` instead of `data-style-background-color` in `backgrounds.css`, `derico.css`, `footer.css` and `print.css`. Upgrade step 1028 runs Blicca's upgrade 1014 first, which moves the entry and the stored blocks, then drops a `backgroundColor` entry step 1027 wrote after it and writes copper into `theme`. Needs a `plone.blicca.auroraeditor` with profile version 1014.
 - Copper's ink rule skips the empty teaser's placeholder by its new class, `block-teaser__placeholder`, which replaces `placeholder` in `plone.blicca.auroraeditor`.
 - Move the Copper background to Blicca's `block_style_fields` record and its `data-style-background-color` attribute, which replace the `block_backgrounds` record and the `has--backgroundColor--<id>` class. Copper's custom properties live in its definition; `backgrounds.css`, `derico.css`, `footer.css` and `print.css` select on the attribute. Upgrade step 1027 runs Blicca's upgrade 1012 first, then writes the entry; steps 1025 and 1026 skip a site whose `block_backgrounds` record Blicca has already removed. Needs a `plone.blicca.auroraeditor` with `block_style_fields` (profile version 1012).

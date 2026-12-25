@@ -17,6 +17,24 @@ OLD_ROWS = {
 }
 
 
+def test_missing_pagelet_package_stops_both_upgrades(integration):
+    portal = integration["portal"]
+    setRoles(portal, TEST_USER_ID, ["Manager"])
+    setup = portal.portal_setup
+    setup.setLastVersionForProfile("plone.pageletlayout:default", "1006")
+    setup.setLastVersionForProfile(CLARA_PROFILE, "1009")
+    setup.setLastVersionForProfile(PROFILE, "1028")
+    storage = getUtility(IViewletSettingsStorage)
+    storage.setHidden(*FOOTER, tuple(OLD_ROWS))
+
+    with pytest.raises(RuntimeError, match="plone.pageletlayout"):
+        setup.upgradeProfile(PROFILE, dest="1029")
+
+    assert setup.getLastVersionForProfile(CLARA_PROFILE) == ("1009",)
+    assert setup.getLastVersionForProfile(PROFILE) == ("1028",)
+    assert set(storage.getHidden(*FOOTER)) == OLD_ROWS
+
+
 class TestUpgrade1029:
     @pytest.fixture(autouse=True)
     def _setup(self, integration):

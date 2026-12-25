@@ -7,7 +7,7 @@ design source, and does the print sheet do on paper what it says?
 | file | what it proves | needs the editor bundle |
 | --- | --- | --- |
 | `hero-editor.e2e.js` | insert, author, save, reload, the insert gate, one React, `<html lang>`, no clipping at 320/375 | yes |
-| `hero-view.e2e.js` | the published page measured against `docs/design/derico.de/site`, at 1440 / 900 / 375 / 320 | no |
+| `hero-view.e2e.js` | the published hero measured against `docs/design/derico.de/site` at 1440 / 900 / 375 / 320, plus the Page Header with a long German compound at eight widths from 320 to 1440 | no |
 | `print.e2e.js` | the print sheet under print emulation: chrome and action row gone, no leak to the screen, the Dark slot ink on ground, links underlined with their address | no |
 | `clara-sheet.e2e.js` | derico's compile of Clara styles every element of nine public and admin pages exactly as Clara's own sheet does, at 1440 / 375, OS in dark mode | no |
 | `copper-background.e2e.js` | the copper block background on the published page and the canvas: the band's paint, the foreground on text, links, text styles, quotes and a Promo, the Promo CTA's ink button, ink on ground in print, the sidebar's select | canvas only |
@@ -22,6 +22,7 @@ delete it again; set `DERICO_E2E_KEEP=1` to leave it on the site to look at.
   version (every upgrade step run), and `plone.restapi`.
 - A content type carrying the blocks behaviour. The fixture uses `Article`;
   override with `DERICO_E2E_PAGE_TYPE`.
+- `print.e2e.js` checks the stock footer wrapper on every site and the Footer Blocks band when a footer has been authored.
 - For `hero-editor.e2e.js` only: the mockup `bundle-plone` (pat-auroraeditor,
   pat-contentbrowser) reachable from the edit page, either as the committed
   bundle or from a dev server. `hero-view.e2e.js` never loads the editor.

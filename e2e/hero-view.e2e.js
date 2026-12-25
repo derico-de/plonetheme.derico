@@ -32,7 +32,7 @@ const {
   pictureOf,
   serveStatic,
 } = require('./hero-measure');
-const { DESIGN_ROOT, buildFixture, removeFixture } = require('./hero-fixture');
+const { DESIGN_ROOT, buildFixture, buildPageHeader, removeFixture } = require('./hero-fixture');
 
 const BASE = (
   process.env.DERICO_E2E_BASE ||
@@ -83,6 +83,38 @@ function report(message) {
 
 const near = (a, b, tolerance = 1) =>
   typeof a === 'number' && typeof b === 'number' && Math.abs(a - b) <= tolerance;
+
+async function checkPageHeader(page, folder) {
+  await page.goto(await buildPageHeader(BASE, folder), { waitUntil: 'networkidle' });
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [1440, 1200, 1100, 1024, 992, 900, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    const sizes = await page.locator('.derico-page-header .page-header__grid').evaluate((grid) => {
+      const title = grid.querySelector('h1');
+      const description = grid.querySelector('.lede');
+      const word = document.createRange();
+      word.setStart(title.firstChild, 0);
+      word.setEnd(title.firstChild, title.textContent.indexOf(' '));
+      const heading = title.getBoundingClientRect();
+      const lede = description.getBoundingClientRect();
+      return {
+        page: document.documentElement.scrollWidth,
+        grid: grid.clientWidth,
+        content: grid.scrollWidth,
+        right: lede.right,
+        stacked: lede.top >= heading.bottom,
+        wordLines: word.getClientRects().length,
+      };
+    });
+    check(
+      sizes.page <= width && sizes.content <= sizes.grid && sizes.right <= width,
+      `the page header fits at ${width}px: ${JSON.stringify(sizes)}`,
+    );
+    if (width >= 900) check(sizes.wordLines === 1, `the compound fits on one line at ${width}px`);
+    if (width === 1200) check(!sizes.stacked, 'the description sits beside the title when it fits');
+    if (width === 1024) check(sizes.stacked, 'the description wraps before the title breaks');
+  }
+}
 
 (async () => {
   const fixture = await buildFixture(BASE);
@@ -340,6 +372,7 @@ const near = (a, b, tolerance = 1) =>
       }
     }
 
+    await checkPageHeader(page, fixture.folder);
     check(pageErrors.length === 0, `no uncaught page errors:\n${pageErrors.join('\n')}`);
   } finally {
     await browser.close();
