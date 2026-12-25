@@ -68,7 +68,10 @@ _WRAPPER_STAMP = (
     r"|:not\(\.is-background-(?:continuation|continued)\)"
     r")"
 )
-FRAME_SELECTOR = re.compile(rf"^(?:\.block-[\w-]+{_WRAPPER_STAMP}*|\.block{_WRAPPER_STAMP}+)$")
+#: A type class may repeat, for the weight to outrank a rule of Blicca's.
+FRAME_SELECTOR = re.compile(
+    rf"^(?:(?:\.block)?(\.block-[\w-]+)\1*{_WRAPPER_STAMP}*|\.block{_WRAPPER_STAMP}+)$"
+)
 
 #: Tokens `derico.css` publishes FOR the brand-block sheets rather than using
 #: itself: Clara's private type tokens, re-exported under a `--derico-*` name

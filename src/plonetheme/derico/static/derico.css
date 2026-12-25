@@ -194,7 +194,8 @@ body:has(.aurora-blocks-view > .block:first-child.block-derico-hero) #section-by
   --aurora-space-continued: var(--plone-space-3xl);
 }
 
-.block-derico-hero {
+/* The repeated class outranks Blicca's phone rule, which sets the bleed again. */
+.block.block-derico-hero.block-derico-hero {
   --aurora-space-bleed: 0px;
   --aurora-addon-gutter: 0px;
 }
