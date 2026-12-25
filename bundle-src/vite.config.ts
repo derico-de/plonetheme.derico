@@ -16,7 +16,6 @@
 import path from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 
-import { scopeWrap } from './build-plugins/scope-wrap.ts';
 import { claraSheet } from './build-plugins/clara-sheet.ts';
 import { themeSheet } from './build-plugins/theme-sheet.ts';
 import {
@@ -55,26 +54,6 @@ export default defineConfig({
     minifySyntax: false,
   },
   plugins: [
-    // `enforce: 'post'`, added here rather than in the vendored plugin: in
-    // LIB mode Vite emits the single `cssFileName` asset from `vite:css-post`,
-    // which runs after an unenforced plugin's `generateBundle` — so the sheet
-    // shipped unwrapped and every token silently died against Aurora's scoped
-    // preflight. The wrapper never hit this because its CSS arrives as
-    // code-split chunks. The plugin CODE stays byte-identical to upstream.
-    {
-      ...scopeWrap({
-        // Three roots, where the wrapper passes two. The wrapper styles the
-        // editor; a block's sheet must also style the public page, which is
-        // `.aurora-blocks-view`.
-        scopeRoots: [
-          '.aurora-editor',
-          '.aurora-editor-portal',
-          '.aurora-blocks-view',
-        ],
-        scopeLimit: '.aurora-pattern-island',
-      }),
-      enforce: 'post' as const,
-    },
     stripHashMarker(),
     promisedExternalsOnly(),
     themeSheet(),

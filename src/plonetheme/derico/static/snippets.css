@@ -1,6 +1,6 @@
 /* Styles for the static snippet fragments (`../snippets/`).
  *
- * The @scope wrap mirrors what `scope-wrap.ts` emits for block sheets;
+ * The @scope wrap is the one the block sheets carry;
  * unwrapped rules would lose to Aurora's scoped Tailwind preflight in the
  * editor. Selectors descend from each snippet's own root, and only
  * derico-prefixed tokens are used.

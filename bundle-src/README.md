@@ -90,14 +90,9 @@ contract both halves must honour identically, and the public half is tested
 from pytest, so without a runner here the canvas side goes unchecked until
 someone clicks through the editor. It never reaches the shipped bundle.
 
-## `build-plugins/scope-wrap.ts` is vendored — do not edit
+## Each sheet writes its own `@scope`
 
-It is copied verbatim from `plone.blicca.auroraeditor`'s
-`wrapper/build-plugins/scope-wrap.ts`, so this repo builds without reaching
-across a checkout. `tests/test_block_addon_lockstep.py` compares
-everything below the sentinel line against upstream whenever that package is
-checked out beside this one, and skips when it is not.
-
-The *code* is upstream's; the *invocation* is not. This build passes three
-scope roots where the wrapper passes two — a block's sheet has to reach the
-published page (`.aurora-blocks-view`) as well as the editor.
+`hero.css` and `pageheader.css` wrap their rules by hand in the `@scope` that
+`plone.blicca.auroraeditor` asks of block sheets: the editor, its portals and
+the published page (`.aurora-blocks-view`). Only `@keyframes` stay outside.
+`tests/test_block_sheet.py` checks the built sheet.

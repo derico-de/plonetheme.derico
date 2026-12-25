@@ -1,5 +1,7 @@
-/* The Derico Page Header. Packaging wraps this file in `@scope (...) to
- * (.aurora-pattern-island)`; selectors descend from `.derico-page-header`. */
+/* The Derico Page Header. Selectors descend from `.derico-page-header`. */
+
+@scope (.aurora-editor, .aurora-editor-portal, .aurora-blocks-view)
+    to (.aurora-pattern-island) {
 
 .derico-page-header {
   /* The Plate editable's `pre-wrap` inherits in here; the controls are
@@ -117,4 +119,6 @@
 .derico-page-header .page-header__input:focus-visible {
   outline: 2px solid var(--derico-brand);
   outline-offset: 0.25rem;
+}
+
 }

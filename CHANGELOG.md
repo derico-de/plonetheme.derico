@@ -4,6 +4,7 @@
 
 - Follow Clara from `plone.pageletlayout` to Plone's stock templates. The header is its own query container, `derico-header`, and the profile hides the stock footer viewlet. Upgrade step 1029 runs Clara's upgrade 1010 first.
 - Run the hero to the window's edges again: it opts out of the side gutter Blicca now gives full-width add-on blocks, and of the strip above and below it on phones.
+- The block sheets write their `@scope` by hand, and the copy of the editor's `scope-wrap` build plugin is gone. The styles stay the same.
 - A long word no longer breaks inside the page title when the row has room for it: the title's column grows to its longest word.
 - Rename copper's entry in Blicca's `block_style_fields` record from `backgroundColor` to `theme`, and select on `data-style-theme` instead of `data-style-background-color` in `backgrounds.css`, `derico.css`, `footer.css` and `print.css`. Upgrade step 1028 runs Blicca's upgrade 1014 first, which moves the entry and the stored blocks, then drops a `backgroundColor` entry step 1027 wrote after it and writes copper into `theme`. Needs a `plone.blicca.auroraeditor` with profile version 1014.
 - Copper's ink rule skips the empty teaser's placeholder by its new class, `block-teaser__placeholder`, which replaces `placeholder` in `plone.blicca.auroraeditor`.

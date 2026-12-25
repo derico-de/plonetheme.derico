@@ -1,7 +1,7 @@
-"""Lockstep with `plone.blicca.auroraeditor`: vendored scope-wrap, and the
-name check that replaced the `block_api` counter (ADR 0024 in the editor).
+"""Lockstep with `plone.blicca.auroraeditor`: the name check that replaced the
+`block_api` counter (ADR 0024 in the editor).
 
-Both groups skip when the Blicca checkout is missing; CI checks it out (needs
+It skips when the Blicca checkout is missing; CI checks it out (needs
 `BLICCA_TOKEN`).
 """
 
@@ -13,16 +13,11 @@ import pytest
 HERE = Path(__file__).resolve().parent
 PACKAGE = HERE.parent
 
-VENDORED = PACKAGE / "bundle-src" / "build-plugins" / "scope-wrap.ts"
 BLOCKS_DIR = PACKAGE / "src" / "plonetheme" / "derico" / "static-blocks"
 BLOCKS = {
     "plonetheme.derico.hero": BLOCKS_DIR / "hero.js",
     "plonetheme.derico.pageheader": BLOCKS_DIR / "pageheader.js",
 }
-
-# Everything below this line is upstream's; everything above is this package's
-# note about why the copy exists.
-SENTINEL = "/* ── upstream begins"
 
 
 def _blicca():
@@ -53,28 +48,6 @@ needs_blicca = pytest.mark.skipif(
         "set BLICCA_CHECKOUT to point at it"
     ),
 )
-
-
-def _below_sentinel(text):
-    start = text.index(SENTINEL)
-    return text[start + text[start:].index("\n") + 1 :]
-
-
-@needs_blicca
-def test_the_vendored_scope_wrap_still_matches_upstream():
-    """Only the invocation differs; the code below the sentinel must be byte-identical."""
-    upstream = BLICCA / "wrapper" / "build-plugins" / "scope-wrap.ts"
-    assert upstream.is_file(), f"upstream plugin is missing: {upstream}"
-
-    vendored = VENDORED.read_text()
-    assert SENTINEL in vendored, (
-        f"the sentinel line is gone from {VENDORED.name}; without it there is "
-        "no boundary between this package's note and upstream's code"
-    )
-    assert _below_sentinel(vendored) == upstream.read_text(), (
-        f"{VENDORED.name} has drifted from upstream. Re-copy it (and update "
-        "the commit named in its header), or the vendored copy is a silent fork"
-    )
 
 
 def test_no_record_declares_block_api():
