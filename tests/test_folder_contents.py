@@ -5,6 +5,7 @@ instance, also one without derico installed.
 """
 
 import json
+from inspect import getattr_static
 
 import pytest
 from bs4 import BeautifulSoup
@@ -13,6 +14,7 @@ from plone.app.testing import login
 from plone.app.testing import setRoles
 from plone.app.testing import TEST_USER_ID
 from plone.app.testing import TEST_USER_NAME
+from plone.weaver.template import DerivedTemplate
 from zope.component import getMultiAdapter
 from zope.interface import directlyProvides
 from zope.publisher.interfaces.browser import IDefaultBrowserLayer
@@ -32,6 +34,12 @@ class TestFolderContents:
     def render(self):
         view = getMultiAdapter((self.folder, self.request), name="folder_contents")
         return BeautifulSoup(view(), "html.parser")
+
+    def test_uses_the_derived_stock_template(self):
+        view = getMultiAdapter((self.folder, self.request), name="folder_contents")
+        index = getattr_static(view, "index")
+        assert isinstance(index, DerivedTemplate)
+        assert index.template_id == "plonetheme.derico.folder_contents"
 
     def test_mounts_filemanager_with_folder_and_portal(self):
         soup = self.render()

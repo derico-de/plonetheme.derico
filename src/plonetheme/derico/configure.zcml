@@ -20,6 +20,8 @@
       />
 
   <include file="permissions.zcml" />
+  <include package="plone.weaver" />
+  <plone:weave file="weave.xml" />
   <include package=".browser" />
 
   <!-- The token override sheet and the brand mark, served at
