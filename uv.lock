@@ -2495,6 +2495,7 @@ requires-dist = [
     { name = "plone-app-content" },
     { name = "plone-app-contenttypes", marker = "extra == 'test'" },
     { name = "plone-app-linkintegrity" },
+    { name = "plone-app-multilingual", marker = "extra == 'test'" },
     { name = "plone-app-testing", marker = "extra == 'test'" },
     { name = "plone-app-upgrade" },
     { name = "plone-browserlayer" },
@@ -3341,6 +3342,7 @@ version = "1.0.0a1"
 source = { editable = "../plone.weaver" }
 dependencies = [
     { name = "chameleon" },
+    { name = "cssselect" },
     { name = "lxml" },
     { name = "paste" },
     { name = "plone-app-caching" },
@@ -3352,6 +3354,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "chameleon" },
+    { name = "cssselect" },
     { name = "lxml" },
     { name = "paste" },
     { name = "plone-app-caching" },
@@ -3448,6 +3451,7 @@ dependencies = [
     { name = "plone" },
     { name = "plone-blicca-auroraeditor" },
     { name = "plone-classicui" },
+    { name = "plone-weaver" },
     { name = "plonetheme-clara" },
 ]
 
@@ -3483,6 +3487,7 @@ requires-dist = [
     { name = "plone-namedfile", marker = "extra == 'test'", editable = "../plone.namedfile" },
     { name = "plone-scale", marker = "extra == 'test'", editable = "../plone.scale" },
     { name = "plone-testing", marker = "extra == 'test'" },
+    { name = "plone-weaver", editable = "../plone.weaver" },
     { name = "plonetheme-clara", editable = "../plonetheme.clara" },
     { name = "pytest", marker = "extra == 'test'" },
     { name = "pytest-cov", marker = "extra == 'test'" },

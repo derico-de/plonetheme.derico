@@ -1,0 +1,14 @@
+<templates xmlns:tal="http://xml.zope.org/namespaces/tal">
+
+  <template id="plonetheme.derico.folder_contents"
+            mode="primary"
+            inherit="plone.app.content:browser/contents/templates/folder_contents.pt">
+    <xpath expr="//span[@tal:replace='structure context/@@authenticator/authenticator']"
+           position="replace" />
+    <xpath expr="//div[hasclass('pat-structure')]" position="attributes">
+      <attribute name="class">pat-filemanager</attribute>
+      <attribute name="tal:attributes">data-pat-filemanager view/options</attribute>
+    </xpath>
+  </template>
+
+</templates>

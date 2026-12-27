@@ -1,19 +1,14 @@
 <configure
     xmlns="http://namespaces.zope.org/zope"
-    xmlns:browser="http://namespaces.zope.org/browser"
+    xmlns:plone="http://namespaces.plone.org/plone"
     >
 
-  <!-- Folder contents through pat-filemanager instead of pat-structure on
-       every site of the instance, also one without derico installed, such
-       as a stock Blicca site. It replaces plone.app.content's registration
-       (same name, context and permission), so it has to be an override
-       without a browser layer. plone.autoinclude loads this file for every
-       add-on targeting "plone". -->
-  <browser:page
+  <!-- Derive the global filemanager view from stock; no layer keeps it active on stock sites. -->
+  <plone:weaverPage
       name="folder_contents"
       for="Products.CMFCore.interfaces.IFolderish"
       class=".browser.folder_contents.FileManagerFolderContentsView"
-      template="browser/templates/folder_contents.pt"
+      template="plonetheme.derico.folder_contents"
       permission="cmf.ListFolderContents"
       />
 
