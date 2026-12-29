@@ -264,6 +264,9 @@ and gets the compact bar — the same reason the hero block queries its own box.
 Clara's mega panel is already the design's three-zone panel and is untouched,
 as are the navigation's face, size and weight.
 
+The profile hides Plone's Home tab (`portal_tabs/index_html`), because the logo
+links to the home page. Uninstalling derico shows it again.
+
 ### The search
 
 **Not in the mockup.** A static reference site needs no search; a Plone site

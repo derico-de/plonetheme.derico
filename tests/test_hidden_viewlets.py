@@ -4,6 +4,7 @@ import pathlib
 import re
 
 import pytest
+from plone import api
 from plone.app.testing import setRoles
 from plone.app.testing import TEST_USER_ID
 from plone.app.viewletmanager.interfaces import IViewletSettingsStorage
@@ -86,6 +87,7 @@ class TestHiddenViewlets:
         assert marker in self._render(FOOTER)
 
     def test_the_header_still_renders(self):
+        api.content.create(self.portal, "Folder", id="services", title="Services")
         header = self._render("plone.portalheader") + self._render("plone.mainnavigation")
         for marker in ("portal-logo", "element-globalnav", "portal-searchbox"):
             assert marker in header

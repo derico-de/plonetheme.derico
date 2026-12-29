@@ -80,14 +80,21 @@ class TestNavigation:
         section = api.content.create(self.portal, "Folder", id="services", title="Services")
         api.content.create(section, "Folder", id="plone", title="Plone")
 
-    def test_a_section_opens_claras_panel(self):
+    def _soup(self):
         alsoProvides(self.request, IPlonethemeDericoLayer)
         view = self.portal.restrictedTraverse("@@plone")
         provider = getMultiAdapter(
             (self.portal, self.request, view), IContentProvider, name=PROVIDER
         )
         provider.update()
-        soup = BeautifulSoup(provider.render(), "html.parser")
+        return BeautifulSoup(provider.render(), "html.parser")
+
+    def test_there_is_no_home_tab(self):
+        tabs = self._soup().select("#portal-globalnav > li")
+        assert [tab["class"][0] for tab in tabs] == ["services"]
+
+    def test_a_section_opens_claras_panel(self):
+        soup = self._soup()
         assert len(soup.select("#portal-globalnav")) == 1
         assert soup.select_one("#portal-globalnav > li.services > .megamenu-panel")
 
