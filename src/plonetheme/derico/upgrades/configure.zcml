@@ -31,4 +31,6 @@
 
   <include file="1029.zcml" />
 
+  <include file="1030.zcml" />
+
 </configure>

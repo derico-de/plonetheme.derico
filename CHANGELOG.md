@@ -2,6 +2,7 @@
 
 ## 1.0.0a1 (unreleased)
 
+- Hide the Home tab in the navigation, since the logo links to the home page. Upgrade step 1030 hides it on existing sites; uninstalling derico shows it again.
 - Derive `@@folder_contents` from plone.app.content's stock template through `plone.weaver` instead of replacing it with a copied template. The filemanager view still applies on every site, and other template patches now compose with it.
 - Follow Clara from `plone.pageletlayout` to Plone's stock templates. The header is its own query container, `derico-header`, and the profile hides the stock footer viewlet. Upgrade step 1029 runs Clara's upgrades first. Keep `plone.pageletlayout` available until both themes have finished upgrading.
 - Run the hero to the window's edges again: it opts out of the side gutter Blicca now gives full-width add-on blocks, and of the strip above and below it on phones.

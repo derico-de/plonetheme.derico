@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<object name="portal_actions">
+  <!-- The logo links to the home page. The uninstall profile shows the tab again. -->
+  <object name="portal_tabs">
+    <object name="index_html">
+      <property name="visible">False</property>
+    </object>
+  </object>
+</object>
