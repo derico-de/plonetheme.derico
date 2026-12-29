@@ -2830,7 +2830,7 @@ wheels = [
 
 [[package]]
 name = "plone-namedfile"
-version = "8.1.2.dev0"
+version = "8.2.1.dev0"
 source = { editable = "../plone.namedfile" }
 dependencies = [
     { name = "beautifulsoup4" },
@@ -3338,8 +3338,8 @@ wheels = [
 
 [[package]]
 name = "plone-weaver"
-version = "1.0.0a1"
-source = { editable = "../plone.weaver" }
+version = "1.0.0a2"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "chameleon" },
     { name = "cssselect" },
@@ -3350,31 +3350,9 @@ dependencies = [
     { name = "plone-classicui" },
     { name = "products-cmfplone" },
 ]
-
-[package.metadata]
-requires-dist = [
-    { name = "chameleon" },
-    { name = "cssselect" },
-    { name = "lxml" },
-    { name = "paste" },
-    { name = "plone-app-caching" },
-    { name = "plone-app-testing", marker = "extra == 'test'" },
-    { name = "plone-app-upgrade" },
-    { name = "plone-classicui" },
-    { name = "plone-testing", marker = "extra == 'test'" },
-    { name = "products-cmfplone", specifier = ">=6.2" },
-    { name = "pytest", marker = "extra == 'test'" },
-    { name = "pytest-cov", marker = "extra == 'test'" },
-    { name = "pytest-plone", marker = "extra == 'test'", specifier = ">=0.5.0" },
-    { name = "z3c-jbot", marker = "extra == 'test'" },
-]
-provides-extras = ["test"]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "invoke" },
-    { name = "plone", specifier = ">=6.2" },
-    { name = "watchdog" },
+sdist = { url = "https://files.pythonhosted.org/packages/d0/fa/65b983b8af78ecae56bd083e691a8133ef4541fa09dbf7439e5533e6b385/plone_weaver-1.0.0a2.tar.gz", hash = "sha256:5a8cc595cd3c07f63fa30dcd817c29fa85b1d0f9393e26921d33bfc66afc0517", size = 282551, upload-time = "2026-12-29T10:45:27.248Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/48/d0/5f5862bb501a4b24330a40fc3fc3aca6cfda12b5cc57032dc48d5d45fed4/plone_weaver-1.0.0a2-py3-none-any.whl", hash = "sha256:2da558a455d691f8040248dc55b4a0a6696f5f71e6e812e42e16af058fec9310", size = 44542, upload-time = "2026-12-29T10:45:25.554Z" },
 ]
 
 [[package]]
@@ -3424,7 +3402,7 @@ requires-dist = [
     { name = "plone-app-testing", marker = "extra == 'test'" },
     { name = "plone-app-upgrade" },
     { name = "plone-testing", marker = "extra == 'test'" },
-    { name = "plone-weaver", editable = "../plone.weaver" },
+    { name = "plone-weaver" },
     { name = "pytest", marker = "extra == 'test'" },
     { name = "pytest-cov", marker = "extra == 'test'" },
     { name = "pytest-plone", marker = "extra == 'test'", specifier = ">=0.5.0" },
@@ -3487,7 +3465,7 @@ requires-dist = [
     { name = "plone-namedfile", marker = "extra == 'test'", editable = "../plone.namedfile" },
     { name = "plone-scale", marker = "extra == 'test'", editable = "../plone.scale" },
     { name = "plone-testing", marker = "extra == 'test'" },
-    { name = "plone-weaver", editable = "../plone.weaver" },
+    { name = "plone-weaver" },
     { name = "plonetheme-clara", editable = "../plonetheme.clara" },
     { name = "pytest", marker = "extra == 'test'" },
     { name = "pytest-cov", marker = "extra == 'test'" },

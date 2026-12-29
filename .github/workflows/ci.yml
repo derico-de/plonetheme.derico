@@ -57,13 +57,6 @@ jobs:
           ref: main
           path: plonetheme.clara
 
-      - name: Check out plone.weaver
-        uses: actions/checkout@v4
-        with:
-          repository: collective/plone.weaver
-          ref: main
-          path: plone.weaver
-
       - name: Check out collective.fragmentsblock
         uses: actions/checkout@v4
         with:
