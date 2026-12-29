@@ -150,15 +150,11 @@ class TestHeaderSheet:
 
 
 class TestLivesearchPanel:
-    """The results panel is this sheet's in full, not a re-dress.
+    """The results panel is this sheet's in full.
 
-    `pat-livesearch` is written around its own `livesearch.scss` — the
-    `position: absolute` that makes the list a dropdown — and that sheet
-    reaches a page only through Barceloneta's bundle: the pattern's own
-    `import("./livesearch.scss")` is commented out in mockup. On Clara it
-    never loads, so an unpositioned list takes its place in the flow and
-    pushes the whole page down by the height of the results. These hold the
-    three declarations that stop it, each of which would fail in silence.
+    Clara positions the panel too, but sizes it for its own search field. Its
+    rule is in a cascade layer, so each property this unlayered sheet declares
+    wins, and each one it leaves out would come from Clara.
     """
 
     def _bodies(self, selector):
@@ -168,13 +164,28 @@ class TestLivesearchPanel:
             if css_tools.normalise_selector(sel) == selector
         ]
 
+    def _properties(self, css, selector):
+        """The properties of the first rule for `selector`, the one outside container queries."""
+        body = next(
+            (b for sel, b in css_tools.rules(css) if css_tools.normalise_selector(sel) == selector),
+            "",
+        )
+        return {line.split(":")[0].strip() for line in body.split(";") if ":" in line}
+
     @pytest.mark.skipif(
         css_tools.clara_bundle_path() is None,
         reason="plonetheme.clara's compiled bundle is not available",
     )
-    def test_the_base_theme_still_ships_no_livesearch_styles(self):
-        """The premise. If Clara ever dresses the pattern, revisit below."""
-        assert "livesearch" not in css_tools.clara_bundle_path().read_text()
+    def test_the_sheet_restates_every_property_of_claras_panel(self):
+        clara = self._properties(
+            css_tools.clara_bundle_path().read_text(),
+            "[id=portal-searchbox] .livesearch-results",
+        )
+        assert clara, "Clara no longer styles the results panel under this selector"
+        ours = self._properties(HEADER_CSS.read_text(), "#portal-searchbox .livesearch-results")
+        if "inset-inline" in ours:
+            ours |= {"inset-inline-start", "inset-inline-end"}
+        assert clara - ours == set()
 
     def test_the_panel_hangs_from_the_searchbox(self):
         bodies = self._bodies("#portal-searchbox .livesearch-results")
