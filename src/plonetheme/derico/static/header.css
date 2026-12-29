@@ -245,8 +245,8 @@
   color: var(--derico-copper-text);
   background: transparent;
 }
-/* pat-livesearch ships no styles under Clara, so the panel is positioned
-   here or it pushes the page down. */
+/* Restates every property of Clara's panel, which is sized for Clara's own
+   search field. */
 #portal-searchbox .livesearch-results {
   position: absolute;
   z-index: var(--plone-z-dropdown);
