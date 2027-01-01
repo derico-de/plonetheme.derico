@@ -2,6 +2,7 @@
 
 ## 1.0.0a1 (unreleased)
 
+- Pin the primary and info roles to the brand cyan with its dark label. Clara now fills its blue controls with a darker step under a white label; derico's controls stay as they are.
 - Hide the Home tab in the navigation, since the logo links to the home page. Upgrade step 1030 hides it on existing sites; uninstalling derico shows it again.
 - Derive `@@folder_contents` from plone.app.content's stock template through `plone.weaver` instead of replacing it with a copied template. The filemanager view still applies on every site, and other template patches now compose with it.
 - Follow Clara from `plone.pageletlayout` to Plone's stock templates. The header is its own query container, `derico-header`, and the profile hides the stock footer viewlet. Upgrade step 1029 runs Clara's upgrades first. Keep `plone.pageletlayout` available until both themes have finished upgrading.

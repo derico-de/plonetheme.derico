@@ -92,6 +92,14 @@
   --derico-text-label:   var(--clara-text-label);
   --derico-font-display: var(--clara-font-display);
 
+  /* Cyan controls keep the exact brand fill under a dark label; Clara fills its own with the text step. */
+  --plone-color-primary:        var(--derico-brand);
+  --plone-color-primary-hover:  var(--derico-brand-fill-hover);
+  --plone-color-primary-active: var(--derico-brand);
+  --plone-color-on-primary:     var(--derico-on-brand);
+  --plone-color-info:           var(--derico-brand);
+  --plone-color-on-info:        var(--derico-on-brand);
+
   /* Link hover goes copper; --clara-brand-hover must stay cyan for info-text. */
   --plone-color-link-hover: var(--derico-copper-text);
 
