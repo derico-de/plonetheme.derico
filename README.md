@@ -151,6 +151,7 @@ Clara's amber role wholesale, so the CTA, mega-menu accents, footer link hover
 and published-state marker all follow with no rules restated), the warning
 family's hue-dependent steps, the info tint, the success green, a flat footer
 ground, three `--plone-*` roles whose *meaning* differs from Clara's mapping,
+the primary and info roles, which keep the exact brand cyan under a dark label,
 and the three long space steps. Each one carries its reason in `derico.css`.
 
 `--clara-on-amber` is a good example of an override that is not cosmetic:

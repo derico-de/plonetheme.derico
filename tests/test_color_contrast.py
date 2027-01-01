@@ -64,6 +64,7 @@ LIGHT_PAIRS = [
     ("--plone-color-on-primary", "--plone-color-primary", 4.5),
     ("--plone-color-on-primary", "--plone-color-primary-hover", 4.5),
     ("--plone-color-primary", "--clara-ground", 3.0),
+    ("--plone-color-on-info", "--plone-color-info", 4.5),
     # toolbar chrome
     ("--plone-toolbar-text-color", "--plone-toolbar-bg", 4.5),
     ("--plone-link-color-on-dark", "--plone-toolbar-bg", 4.5),
