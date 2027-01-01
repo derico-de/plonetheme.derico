@@ -2,6 +2,7 @@
 
 ## 1.0.0a1 (unreleased)
 
+- Rebuild the Clara sheet: the toolbar's add menu opens with File and Page as tiles.
 - Pin the primary and info roles to the brand cyan with its dark label. Clara now fills its blue controls with a darker step under a white label; derico's controls stay as they are.
 - Hide the Home tab in the navigation, since the logo links to the home page. Upgrade step 1030 hides it on existing sites; uninstalling derico shows it again.
 - Derive `@@folder_contents` from plone.app.content's stock template through `plone.weaver` instead of replacing it with a copied template. The filemanager view still applies on every site, and other template patches now compose with it.
